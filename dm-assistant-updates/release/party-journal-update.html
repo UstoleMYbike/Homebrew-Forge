@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
+<!DOCTYPE html>
 <!--
 =====================================================================
  PARTY JOURNAL (blank player file) — install or update kit
@@ -521,9 +523,14 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
       <p class="muted" style="margin-top:10px">Playing inside your DM’s campaign hub instead of your own journal? You don’t need to do anything: the DM’s updates reach you on their own.</p>
     </div>
     <div class="panel">
+      <h3 class="sub">App icon</h3>
+      <p class="muted" style="max-width:70ch">The icon your journal shows as a desktop app (after <b>Install as app</b>). Use your DM’s icon for the campaign, the campaign’s initials, an emblem and color, or your own picture. It only changes this journal.</p>
+      <div id="pjIcon"></div>
+    </div>
+    <div class="panel">
       <h3 class="sub">What changed</h3>
       <ul style="margin:0;padding-left:1.2em;max-width:70ch">
-        <li><b>2026.12.22</b>: Install as app from the Claude desktop app, with its own icon. This Version tab. Newer journal files can update your journal without losing notes, from the updates page or from your DM.</li>
+        <li><b>2026.12.22</b>: Install as app from the Claude desktop app. A different app icon for each campaign: your DM’s, the campaign’s initials, an emblem or your own picture. This Version tab. Newer journal files can update your journal without losing notes, from the updates page or from your DM.</li>
         <li><b>2026.12.20</b>: How to use tour, Catch me up, Wrap up that stays open until the next session, change session number, Undo, “new since your last visit” badges and Download PDF for recaps.</li>
         <li><b>2026.12.10</b>: First release, with Send notes to the DM by code and Bring in the DM’s recap.</li>
       </ul>
@@ -1626,6 +1633,7 @@ function rlDefaults(){
 function rlNotes(){return RLY.sess==='all'?[]:rlNotesFor(RLY.sess)}
 function renderRelay(force){
   if(!PRELINK&&RELAY&&RELAY.campaign&&CONFIG.campaign!==String(RELAY.campaign).slice(0,80)){CONFIG.campaign=String(RELAY.campaign).slice(0,80);try{applyChar()}catch(e){}}
+  try{pjIcApply()}catch(e){}
 
   const box=$('relayPanel');if(!box)return;
   if(!force&&box.contains(document.activeElement))return;
@@ -2105,7 +2113,128 @@ async function boot(){
   db.doc('meta/purse').onSnapshot(s=>{S.purse=s.exists?(s.data()||{}):{};renderAll();synced()},fail);
   db.collection('summaries').onSnapshot(s=>{const c={};s.docs.forEach(d=>{c[d.id]=d.data()});S.sums=c},fail);
   db.doc('meta/relay').onSnapshot(s=>{const r=s.exists?s.data():null;if(!r&&PRELINK&&S.canWrite&&!setRelay.pre){setRelay.pre=1;setRelay(PRELINK).catch(()=>{})}const sig=JSON.stringify(r);if(sig!==RELAYSIG){RELAYSIG=sig;RELAY=r;renderRelay(true)}},fail);
+  db.doc('meta/appicon').onSnapshot(s=>{PJIC=s.exists?s.data():null;pjIcApply()},()=>{});
 }
+/* ---------- campaign app icon: campaign initials, an emblem and color, or an uploaded image ---------- */
+const IC_COLORS=[['#b58a4a','Brass'],['#b3372f','Crimson'],['#3f6b47','Forest'],['#2f5f8a','Ocean'],['#5a3f8a','Royal'],['#1f2a44','Midnight'],['#2f7a78','Teal'],['#c46a2a','Ember'],['#d8cdb4','Bone'],['#2a2622','Charcoal']];
+const icC=(x,y,r)=>'M'+(x-r)+' '+y+'A'+r+' '+r+' 0 1 0 '+(x+r)+' '+y+'A'+r+' '+r+' 0 1 0 '+(x-r)+' '+y+'Z';
+const IC_EMBLEMS={
+  d20:['D20',[['f','M50 6L88 28V72L50 94L12 72V28Z'],['s','M50 24L74 66H26ZM50 24L12 28M50 24L88 28M26 66L12 72M74 66L88 72M26 66L50 94M74 66L50 94']]],
+  sword:['Sword',[['f','M46 6H54L56 62H44Z'],['f','M28 62H72V70H28Z'],['f','M46 70H54V86H46Z'],['f',icC(50,91,6)]]],
+  shield:['Shield',[['f','M50 6L86 19V47C86 70 70 86 50 95C30 86 14 70 14 47V19Z'],['s','M50 22V80M30 44H70']]],
+  skull:['Skull',[['f','M50 8C27 8 14 25 14 44C14 57 21 65 30 69V86H70V69C79 65 86 57 86 44C86 25 73 8 50 8Z'],['c',icC(36,44,9)],['c',icC(64,44,9)],['c','M50 54L43 65H57Z'],['s','M41 74V86M50 74V86M59 74V86']]],
+  castle:['Castle',[['f','M14 92V40H24V28H34V40H44V28H56V40H66V28H76V40H86V92Z'],['c','M41 92V72A9 9 0 0 1 59 72V92Z'],['c','M23 52H31V62H23ZM69 52H77V62H69Z']]],
+  moon:['Moon',[['f','M64 8A44 44 0 1 0 92 70A36 36 0 1 1 64 8Z'],['f','M78 18L81 26L89 29L81 32L78 40L75 32L67 29L75 26Z']]],
+  tree:['Tree',[['f','M45 58H55V92H45Z'],['f',icC(50,32,22)],['f',icC(30,50,16)],['f',icC(70,50,16)],['f',icC(50,54,16)]]],
+  crown:['Crown',[['f','M12 74L18 28L35 50L50 18L65 50L82 28L88 74Z'],['f','M12 80H88V91H12Z'],['c',icC(50,62,5)]]],
+  flame:['Flame',[['f','M50 4C61 24 81 37 79 62C77 82 63 95 50 95C37 95 23 82 21 62C20 48 29 40 33 29C38 41 44 46 48 44C44 30 46 17 50 4Z'],['c','M50 56C57 64 63 71 61 80C59 89 41 89 39 80C37 71 44 64 50 56Z']]],
+  eye:['Eye',[['f','M4 50C21 22 79 22 96 50C79 78 21 78 4 50Z'],['c',icC(50,50,17)],['f',icC(50,50,8)]]],
+  star:['Star',[['f','M50 2L59 41L98 50L59 59L50 98L41 59L2 50L41 41Z'],['c',icC(50,50,6)]]],
+  axe:['Axe',[['f','M46 8H54V94H46Z'],['f','M54 18Q72 24 90 10Q80 40 90 72Q72 58 54 64Z'],['f','M46 18Q28 24 10 10Q20 40 10 72Q28 58 46 64Z']]]
+};
+function icFg(hex){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?'#1c1712':'#f4ecd8'}
+function icHash(s){let h=2166136261;s=String(s);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0}
+function icInitials(n){const w=String(n||'').replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(x=>x&&!/^(the|a|an|of)$/i.test(x));return (((w[0]||'?')[0]||'?')+(w[1]?w[1][0]:'')).toUpperCase()}
+function icAutoColor(n){return IC_COLORS[icHash(String(n||'').trim().toLowerCase())%IC_COLORS.length][0]}
+function icClean(c){
+  if(!c||typeof c!=='object')return null;
+  const o={mode:['auto','emblem','image','dm'].includes(c.mode)?c.mode:'auto'};
+  if(typeof c.color==='string'&&/^#[0-9a-f]{6}$/i.test(c.color))o.color=c.color;
+  if(typeof c.emblem==='string'&&IC_EMBLEMS[c.emblem])o.emblem=c.emblem;
+  if(typeof c.image==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.image)&&c.image.length<120000)o.image=c.image;
+  if(o.mode==='emblem'&&!o.emblem)o.emblem='d20';
+  if(o.mode==='image'&&!o.image)o.mode='auto';
+  return o;
+}
+function icDraw(cfg,name,size){
+  size=size||256;cfg=icClean(cfg)||{mode:'auto'};
+  if(cfg.mode==='image')return cfg.image;
+  const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),k=size/256;
+  const col=cfg.color||icAutoColor(name),fg=icFg(col);
+  const rr=(X,Y,W,H,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()};
+  rr(8*k,8*k,240*k,240*k,52*k);x.fillStyle=col;x.fill();x.lineWidth=4*k;x.strokeStyle='rgba(0,0,0,.22)';x.stroke();
+  if(cfg.mode==='emblem'){
+    x.save();x.translate(48*k,48*k);x.scale(1.6*k,1.6*k);
+    for(const [m,d] of IC_EMBLEMS[cfg.emblem][1]){const p=new Path2D(d);
+      if(m==='f'){x.fillStyle=fg;x.fill(p)}else if(m==='c'){x.fillStyle=col;x.fill(p)}
+      else{x.strokeStyle=col;x.lineWidth=5;x.lineCap='round';x.lineJoin='round';x.stroke(p)}}
+    x.restore();
+  }else{
+    const t=icInitials(name);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';
+    x.font='700 '+Math.round((t.length>1?104:132)*k)+'px Cinzel, "Shippori Mincho", Georgia, serif';x.fillText(t,128*k,138*k);
+  }
+  return c.toDataURL('image/png');
+}
+function icFromFile(file){return new Promise((res,rej)=>{
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);let out=null;const w=im.naturalWidth,h=im.naturalHeight,m=Math.min(w,h);if(!m){rej(new Error('img'));return}
+    for(const S of [160,128,96,64]){const c=document.createElement('canvas');c.width=c.height=S;c.getContext('2d').drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,S,S);out=c.toDataURL('image/png');if(out.length<60000)break}
+    res(out)};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u;
+})}
+/* settings panel: o = {get(), name(), save(cfg), dm() (optional), canEdit(), btn: 'class names for the save button'} */
+function icPanel(host,o){
+  if(!host)return null;
+  const MODES=[['dm','My DM’s icon'],['auto','Campaign initials'],['emblem','Emblem'],['image','My own image']];
+  let draft=null,dirty=false;
+  host.innerHTML='<style>.ic-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}.ic-prev{width:96px;height:96px;display:block}.ic-seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.ic-seg button,.ic-sw,.ic-em{cursor:pointer;font:inherit;color:inherit;background:none;border:1px solid rgba(127,127,127,.45);border-radius:8px}.ic-seg button{min-height:36px;padding:4px 12px;font-size:14px}.ic-seg button[aria-pressed=true],.ic-em[aria-pressed=true],.ic-sw[aria-pressed=true]{outline:3px solid currentColor;outline-offset:1px}.ic-grid{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.ic-em{padding:3px;width:48px;height:48px}.ic-em img{width:40px;height:40px;display:block}.ic-sw{width:34px;height:34px;border-radius:50%}.ic-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}.ic-note{font-size:13px;opacity:.75;margin:4px 0 8px}@media(max-width:520px){.ic-wrap{grid-template-columns:minmax(0,1fr)}}</style>'+
+    '<div class="ic-wrap"><img class="ic-prev" alt="App icon preview"><div><div class="ic-seg" role="group" aria-label="Icon style"></div><div class="ic-body"></div>'+
+    '<div class="ic-row"><button type="button" class="ic-save '+(o.btn||'btn')+'">Save icon</button><span class="ic-msg" role="status"></span></div></div></div>';
+  const q=s=>host.querySelector(s),prev=q('.ic-prev'),seg=q('.ic-seg'),body=q('.ic-body'),msg=q('.ic-msg'),saveB=q('.ic-save');
+  const cur=()=>draft||icClean(o.get())||{mode:o.dm&&o.dm()?'dm':'auto'};
+  const look=c=>c.mode==='dm'?(icClean(o.dm&&o.dm())||{mode:'auto'}):c;
+  function paint(){
+    const c=cur(),hasDm=!!(o.dm&&o.dm()),ed=o.canEdit?o.canEdit():true;
+    prev.src=o.draw?o.draw(look(c)):icDraw(look(c),o.name(),192);
+    seg.innerHTML=MODES.filter(m=>m[0]!=='dm'||o.dm).map(m=>'<button type="button" data-m="'+m[0]+'" aria-pressed="'+(c.mode===m[0])+'"'+(m[0]==='dm'&&!hasDm?' disabled title="Your DM hasn’t set an icon in this journal’s link"':'')+(ed?'':' disabled')+'>'+m[1]+'</button>').join('');
+    let h='';
+    if(c.mode==='dm')h='<p class="ic-note">'+(hasDm?'Uses the icon your DM chose for the campaign.':'Your DM’s journal file didn’t include an icon, so this shows the campaign initials.')+'</p>';
+    if(c.mode==='emblem')h+='<div class="ic-grid" role="group" aria-label="Emblem">'+Object.keys(IC_EMBLEMS).map(k=>'<button type="button" class="ic-em" data-e="'+k+'" aria-pressed="'+(c.emblem===k)+'" title="'+IC_EMBLEMS[k][0]+'"'+(ed?'':' disabled')+'><img alt="'+IC_EMBLEMS[k][0]+'" src="'+icDraw({mode:'emblem',emblem:k,color:c.color||icAutoColor(o.name())},'',80)+'"></button>').join('')+'</div>';
+    if(c.mode==='auto'||c.mode==='emblem')h+='<p class="ic-note">'+(c.mode==='auto'?'The campaign’s initials. Pick a color, or leave it to match the campaign name.':'Color')+'</p><div class="ic-grid" role="group" aria-label="Color">'+IC_COLORS.map(([v,n])=>'<button type="button" class="ic-sw" data-c="'+v+'" title="'+n+'" aria-label="'+n+'" aria-pressed="'+(c.color===v)+'" style="background:'+v+'"'+(ed?'':' disabled')+'></button>').join('')+'</div>';
+    if(c.mode==='image')h+='<p class="ic-note">A square picture works best: it’s cropped to a square and shrunk to a small icon.</p><input type="file" class="ic-file" accept="image/png,image/jpeg,image/webp,image/gif"'+(ed?'':' disabled')+'>';
+    body.innerHTML=h;saveB.disabled=!ed||!dirty;
+    if(!ed)msg.textContent='Only people who can edit this can change the icon.';
+  }
+  host.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||b.disabled||!host.contains(b))return;
+    const c=Object.assign({},cur());
+    if(b.dataset.m){c.mode=b.dataset.m;if(c.mode==='emblem'&&!c.emblem)c.emblem='d20'}
+    else if(b.dataset.e)c.emblem=b.dataset.e;
+    else if(b.dataset.c)c.color=c.color===b.dataset.c?undefined:b.dataset.c;
+    else if(b===saveB){const s=icClean(cur());if(s.mode==='image'&&!s.image){msg.textContent='Choose a picture first.';return}
+      saveB.disabled=true;msg.textContent='Saving…';
+      Promise.resolve(o.save(s)).then(()=>{dirty=false;draft=null;msg.textContent='Saved. The desktop app uses it from now on.';paint()},()=>{saveB.disabled=false;msg.textContent='Couldn’t save. Try again.'});return}
+    else return;
+    if(!c.color)delete c.color;draft=c;dirty=true;msg.textContent='';paint();
+  });
+  host.addEventListener('change',e=>{
+    if(!e.target.classList.contains('ic-file'))return;const f=e.target.files&&e.target.files[0];if(!f)return;
+    msg.textContent='Shrinking…';
+    icFromFile(f).then(u=>{draft=Object.assign({},cur(),{mode:'image',image:u});dirty=true;msg.textContent='Looks good? Press Save icon.';paint()},()=>{msg.textContent='That picture couldn’t be read. Try a PNG or JPEG.'});
+  });
+  paint();
+  return {sync(){if(!dirty){draft=null;paint()}}};
+}
+function pjBaseIcon(){    const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+    const rr=(X,Y,W,H,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()};
+    rr(8,8,240,240,52);x.fillStyle='#b3372f';x.fill();
+    rr(58,42,140,172,10);x.fillStyle='#f7f8f4';x.fill();
+    x.fillStyle='#cfd4cb';x.fillRect(58,42,18,172);
+    x.strokeStyle='#566166';x.lineWidth=5;x.beginPath();for(const y of [82,108,134,160])x.moveTo(94,y),x.lineTo(176,y);x.stroke();
+    x.save();x.translate(170,176);x.rotate(-0.8);x.fillStyle='#1c2326';x.beginPath();x.moveTo(0,-74);x.quadraticCurveTo(22,-30,4,10);x.lineTo(-4,10);x.quadraticCurveTo(-22,-30,0,-74);x.fill();
+    x.fillRect(-2,10,4,22);x.restore();
+    return c.toDataURL('image/png');
+}
+let PJIC=null,PJICP=null;
+const pjDmIc=()=>icClean((PRELINK&&PRELINK.icon)||(RELAY&&RELAY.icon));
+function pjIcFor(c){c=c||{mode:'auto'};if(c.mode==='dm')c=pjDmIc()||{mode:'auto'};const n=CONFIG.campaign&&CONFIG.campaign!=='My Campaign'?CONFIG.campaign:'';
+  if(c.mode!=='emblem'&&c.mode!=='image'&&!c.color&&!n)return pjBaseIcon();return icDraw(c,n||'Party Journal')}
+function pjIcCur(){return icClean(PJIC)||{mode:pjDmIc()?'dm':'auto'}}
+function pjIcApply(){const u=pjIcFor(pjIcCur());window.__pjIcon=()=>u;if(window.__pjDock)window.__pjDock.setIcon(u).catch(()=>{});if(PJICP)PJICP.sync()}
+async function pjIcSave(c){if(DB)await DB.doc('meta/appicon').set(c);else lsSet('pj-appicon',c);PJIC=c;pjIcApply()}
+PJIC=lsGet('pj-appicon',null);
+PJICP=icPanel(document.getElementById('pjIcon'),{get:()=>PJIC,name:()=>CONFIG.campaign,draw:pjIcFor,save:pjIcSave,dm:pjDmIc,canEdit:()=>S.canWrite!==false,btn:'btn primary'});
+pjIcApply();
 if(VIEW&&!document.getElementById('v-'+VIEW))VIEW='journal';
 boot();
 })();
@@ -2128,7 +2257,7 @@ boot();
     const C=window.claude;if(!C||typeof C.use!=='function')return;
     let d=null;try{d=await C.use('desktop')}catch(e){return}
     if(!d)return;
-    if(d.app&&d.app.dock){d.app.dock.setIcon(icon()).catch(()=>{});return}
+    if(d.app&&d.app.dock){window.__pjDock=d.app.dock;d.app.dock.setIcon(window.__pjIcon?window.__pjIcon():icon()).catch(()=>{});return}
     const btn=document.getElementById('appBtn');if(!btn||!d.install)return;
     const offer=s=>{
       if(s==='opened'||s==='cancelled')return;
