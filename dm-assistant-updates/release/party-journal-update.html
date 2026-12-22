@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <!DOCTYPE html>
 <!DOCTYPE html>
+<!DOCTYPE html>
 <!--
 =====================================================================
  PARTY JOURNAL (blank player file) — install or update kit
  Journal version: 2026.12.22
+ Self-update needs: db user sample downloads desktop artifact
  A Party Journal for players in a DM Campaign Assistant campaign:
  write notes as you play, send them to your DM, keep the recaps.
 
  ALREADY HAVE A PARTY JOURNAL? (update, keeps your notes)
+ If your journal's Version tab has "Update in two steps", pick this
+ file there: no chat needed. Otherwise:
  1. Open a chat with Claude on claude.ai and attach this file.
  2. Say: "Update my Party Journal artifact with this file."
     Don't say "install": that makes a new, empty journal.
@@ -35,7 +39,7 @@
  1. Publish this file unchanged, from the file rather than retyped,
     as a new artifact titled "Party Journal" (icon: book).
  2. Declare exactly these capabilities on it:
-    {"db":{},"user":{"scopes":["profile"]},"sample":{},"downloads":{},"desktop":{}}
+    {"db":{},"user":{"scopes":["profile"]},"sample":{},"downloads":{},"desktop":{},"artifact":{}}
  3. Give the person the link and tell them to connect it with the
     journal link code from their DM. Also give them the updates page:
     https://claude.ai/artifact/BhfQztKQGK5vTEdtZ3zbgz
@@ -514,12 +518,18 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
     <div class="panel">
       <h3 class="sub">Is there a newer one?</h3>
       <p class="muted">Every new version is listed on the updates page. If its journal version is higher than yours, download the newest journal file.</p>
-      <div class="crow" style="flex-wrap:wrap;gap:8px"><a class="btn primary" href="https://claude.ai/artifact/BhfQztKQGK5vTEdtZ3zbgz" target="_blank" rel="noopener">See the latest version</a><a class="btn" href="https://github.com/UstoleMYbike/Homebrew-Forge/releases/latest/download/party-journal-update.html" target="_blank" rel="noopener">Download the newest journal file</a></div>
-      <ol style="margin:12px 0 0;padding-left:1.2em;max-width:62ch">
-        <li>Open a chat with Claude on claude.ai and attach the journal file.</li>
-        <li>Say: <b>“Update my Party Journal artifact with this file.”</b> (Say update, not install, or you get a new, empty journal.)</li>
-        <li>Your notes, party, recaps and the link to your DM all stay.</li>
-      </ol>
+      <p><a class="btn" href="https://claude.ai/artifact/BhfQztKQGK5vTEdtZ3zbgz" target="_blank" rel="noopener">See what’s new</a></p>
+      <div class="su" id="suDrop">
+        <style>.su{border:1px dashed rgba(127,127,127,.55);border-radius:10px;padding:14px 16px;margin:8px 0 6px}.su.su-over{border-style:solid;background:rgba(127,127,127,.12)}.su ol{margin:0 0 10px;padding-left:1.25em}.su li{margin:6px 0}.su a.btn{text-decoration:none;display:inline-flex;align-items:center}</style>
+        <h4 style="margin:0 0 8px">Update in two steps</h4>
+        <ol>
+          <li><a class="btn primary" href="https://github.com/UstoleMYbike/Homebrew-Forge/releases/latest/download/party-journal-update.html" target="_blank" rel="noopener">Get the newest update</a> <span class="muted">downloads <b>party-journal-update.html</b></span></li>
+          <li>Pick that file (it’s in your Downloads folder), or drag it into this box: <input type="file" id="suFile" accept=".html,text/html" aria-label="Pick the update file"></li>
+        </ol>
+        <p class="muted" id="suRes" role="status"></p>
+        <div id="suGo" hidden><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="suYes">Update now</button><button type="button" class="btn" id="suNo">Cancel</button></div></div>
+        <p class="muted" style="margin:10px 0 0">A newer journal file from your DM works here too. The journal checks the file before it updates, and your notes, party, recaps and link to the DM all stay. If it can’t update itself, attach the file in a Claude chat and say “Update my Party Journal artifact with this file.”</p>
+      </div>
       <p class="muted" style="margin-top:10px">Playing inside your DM’s campaign hub instead of your own journal? You don’t need to do anything: the DM’s updates reach you on their own.</p>
     </div>
     <div class="panel">
@@ -530,7 +540,7 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
     <div class="panel">
       <h3 class="sub">What changed</h3>
       <ul style="margin:0;padding-left:1.2em;max-width:70ch">
-        <li><b>2026.12.22</b>: Install as app from the Claude desktop app. A different app icon for each campaign: your DM’s, the campaign’s initials, an emblem or your own picture. This Version tab. Newer journal files can update your journal without losing notes, from the updates page or from your DM.</li>
+        <li><b>2026.12.22</b>: Update in two steps from this tab, no Claude chat needed. Install as app from the Claude desktop app. A different app icon for each campaign: your DM’s, the campaign’s initials, an emblem or your own picture. This Version tab. Newer journal files can update your journal without losing notes, from the updates page or from your DM.</li>
         <li><b>2026.12.20</b>: How to use tour, Catch me up, Wrap up that stays open until the next session, change session number, Undo, “new since your last visit” badges and Download PDF for recaps.</li>
         <li><b>2026.12.10</b>: First release, with Send notes to the DM by code and Bring in the DM’s recap.</li>
       </ul>
@@ -2235,6 +2245,50 @@ async function pjIcSave(c){if(DB)await DB.doc('meta/appicon').set(c);else lsSet(
 PJIC=lsGet('pj-appicon',null);
 PJICP=icPanel(document.getElementById('pjIcon'),{get:()=>PJIC,name:()=>CONFIG.campaign,draw:pjIcFor,save:pjIcSave,dm:pjDmIc,canEdit:()=>S.canWrite!==false,btn:'btn primary'});
 pjIcApply();
+
+function selfUpdater(o){
+  const q=id=>document.getElementById(id),drop=q(o.ids.drop),inp=q(o.ids.file),res=q(o.ids.res),go=q(o.ids.go),yes=q(o.ids.yes),no=q(o.ids.no);
+  if(!drop||!inp)return;let text=null;
+  const say=(m,c)=>{res.textContent=m;res.className=o.resClass+(c?' '+c:'')};
+  const claudeWay='Update it the Claude way instead: open a chat with Claude, attach the file and say “'+o.sayText+'”';
+  async function take(file){
+    go.hidden=true;text=null;if(!file)return;
+    if(!/\.html?$/i.test(file.name||'')&&!/html/.test(file.type||'')){say('That isn’t the update file. Pick the .html file you downloaded.','old');return}
+    let t;try{t=await file.text()}catch(e){say('Couldn’t read that file. Try again.','old');return}
+    const head=t.slice(0,4000);
+    if(!/^\s*<!doctype html>/i.test(t)||!/<\/html>\s*$/i.test(t)){say('That file isn’t complete. Download it again.','old');return}
+    if(!o.isMine(head,t)){say(o.wrongKind(head),'old');return}
+    const m=o.verRe.exec(head);if(!m){say('That file has no version number, so it’s older than yours.','old');return}
+    const v=m[1];
+    const nm=/Self-update needs:\s*([^\n]+)/.exec(head),need=nm?nm[1].trim().split(/\s+/):null,have=o.needs.split(/\s+/);
+    if(v===o.cur&&!need){say('That’s an earlier copy of the version you have ('+v+'). You’re up to date.','ok');return}
+    if(v<o.cur){say('That’s version '+v+', older than yours ('+o.cur+'). You’re already up to date.','old');return}
+    if(!need||need.some(x=>!have.includes(x))){say('Version '+v+' needs a new permission that only Claude can add, so it can’t install from here. '+claudeWay,'new');return}
+    text=o.prep?o.prep(t):t;
+    say(v===o.cur?'That’s the version you already have ('+v+'). Reinstall it anyway?':'Version '+v+' is ready (you have '+o.cur+'). Your saved '+o.keeps+' stay. Update now?','new');
+    yes.textContent=v===o.cur?'Reinstall':'Update now';go.hidden=false;
+  }
+  inp.addEventListener('change',()=>take(inp.files&&inp.files[0]));
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('su-over')});
+  drop.addEventListener('dragleave',()=>drop.classList.remove('su-over'));
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('su-over');take(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])});
+  no.addEventListener('click',()=>{go.hidden=true;text=null;inp.value='';say('')});
+  yes.addEventListener('click',async()=>{
+    if(!text)return;yes.disabled=no.disabled=true;say('Updating… don’t close this page.');
+    let a=null;try{a=await Promise.race([window.claude&&window.claude.use?window.claude.use('artifact'):null,new Promise(r=>setTimeout(()=>r(null),20000))])}catch(e){a=null}
+    if(!a||typeof a.publish!=='function'){yes.disabled=no.disabled=false;say('This copy can’t update itself (only the owner can, inside Claude). '+claudeWay,'old');return}
+    try{await a.publish(text);say('Updated. Reloading…','ok')}
+    catch(e){yes.disabled=no.disabled=false;const c=e&&e.code;
+      say(c==='conflict'?'The app changed while updating. Reload the page and try again.':(c==='not_writer'||c==='not_granted')?'Only the owner of this app can update it. '+claudeWay:'The update didn’t go through. Nothing changed. '+claudeWay,'old')}
+  });
+}
+
+selfUpdater({ids:{drop:'suDrop',file:'suFile',res:'suRes',go:'suGo',yes:'suYes',no:'suNo'},resClass:'muted',cur:'2026.12.22',needs:"db user sample downloads desktop artifact",keeps:'notes, party, recaps and link to the DM',
+  sayText:'Update my Party Journal artifact with this file.',
+  verRe:/Journal version:?\s*(\d{4}\.\d{2}\.\d{2})/i,
+  isMine:h=>/PARTY JOURNAL \((?:blank )?player file\)/.test(h.slice(0,600)),
+  wrongKind:h=>/DM CAMPAIGN ASSISTANT/.test(h.slice(0,600))?'That’s the DM’s app, not a Party Journal. Pick party-journal-update.html.':'That isn’t a Party Journal file.',
+  prep:t=>{const mk='/*__HUB_'+'PRELINK__*/null';if(PRELINK&&t.includes(mk))t=t.replace(mk,()=>JSON.stringify(PRELINK).replace(/</g,'\\u003c'));return t}});
 if(VIEW&&!document.getElementById('v-'+VIEW))VIEW='journal';
 boot();
 })();
