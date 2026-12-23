@@ -4,6 +4,7 @@
 <!DOCTYPE html>
 <!DOCTYPE html>
 <!DOCTYPE html>
+<!DOCTYPE html>
 <!--
 =====================================================================
  PARTY JOURNAL (blank player file) — install or update kit
@@ -415,6 +416,7 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
       <button class="tab" role="tab" data-v="codex" aria-selected="false">Codex<span class="n" id="codexN"></span></button>
       <button class="tab" role="tab" data-v="threads" aria-selected="false">Threads &amp; links</button>
       <button class="tab" role="tab" data-v="camps" aria-selected="false" id="pcTab">Campaigns</button>
+      <button class="tab" role="tab" data-v="backup" aria-selected="false">Backup</button>
       <button class="tab" role="tab" data-v="version" aria-selected="false">Version</button>
     </nav>
     <button class="btn sm" id="appBtn" type="button" hidden style="margin-left:auto;align-self:center;white-space:nowrap">Install as app</button>
@@ -549,8 +551,8 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
     </div>
     <div class="panel">
       <h3 class="sub" id="pcFT">Add a campaign</h3>
-      <p class="muted">Got the Party Journal file that campaign’s DM sent you? Pick it, and the campaign’s name, party and link to the DM come from it. No file? Type the name, then paste that DM’s journal link code under <b>Send notes to the DM</b> once it’s open.</p>
-      <p id="pcFileRow"><input type="file" id="pcFile" accept=".html,text/html" aria-label="Pick a Party Journal file"> <span class="muted" id="pcFileMsg" role="status"></span></p>
+      <p class="muted">Got the Party Journal file that campaign’s DM sent you? Pick it, and the campaign’s name, party and link to the DM come from it. Pick a journal backup instead to bring in a whole journal you already started. No file? Type the name, then paste that DM’s journal link code under <b>Send notes to the DM</b> once it’s open.</p>
+      <p id="pcFileRow"><input type="file" id="pcFile" accept=".html,.json,text/html,application/json" aria-label="Pick a Party Journal file or a journal backup"> <span class="muted" id="pcFileMsg" role="status"></span></p>
       <label for="pcName">Campaign name</label>
       <input type="text" id="pcName" maxlength="80" placeholder="e.g. Curse of the Sunken Bell">
       <label for="pcChars">Your character or characters</label>
@@ -596,7 +598,7 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
     <div class="panel">
       <h3 class="sub">What changed</h3>
       <ul style="margin:0;padding-left:1.2em;max-width:70ch">
-        <li><b>2026.12.23</b>: <b>Bring in notes</b> under the note box: paste from Google Docs or Word, or pick a PDF, Word file or photos, and they become separate notes you check first. <b>Sort with Claude</b> tidies them and reads handwriting. Campaigns tab: keep several campaigns in this one journal, each with its own characters, notes and DM, and switch at the top.</li>
+        <li><b>2026.12.23</b>: <b>Backup</b> tab: save the whole journal to one file, and bring it into another journal, a new campaign or a DM’s My Journals. <b>Bring in notes</b> under the note box: paste from Google Docs or Word, or pick a PDF, Word file or photos, and they become separate notes you check first. <b>Sort with Claude</b> tidies them and reads handwriting. Campaigns tab: keep several campaigns in this one journal, each with its own characters, notes and DM, and switch at the top.</li>
         <li><b>2026.12.22</b>: Update in two steps from this tab, no Claude chat needed. Install as app from the Claude desktop app. A different app icon for each campaign: your DM’s, the campaign’s initials, an emblem or your own picture. This Version tab. Newer journal files can update your journal without losing notes, from the updates page or from your DM.</li>
         <li><b>2026.12.20</b>: How to use tour, Catch me up, Wrap up that stays open until the next session, change session number, Undo, “new since your last visit” badges and Download PDF for recaps.</li>
         <li><b>2026.12.10</b>: First release, with Send notes to the DM by code and Bring in the DM’s recap.</li>
@@ -628,6 +630,30 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
     <div class="legend" id="legend"></div>
     <div class="mapwrap"><svg id="map" role="img" aria-label="Connection map of people, places and things"></svg></div>
     <p class="muted" style="font-size:13px">Lines come from things mentioned together — in session logs and in your notes. Thicker means more often. Click a dot to open it; drag to pan, scroll to zoom.</p>
+  </section>
+  <section class="view" id="v-backup" hidden>
+    <style>#v-backup .panel{margin-bottom:14px}#v-backup textarea{min-height:90px;font-size:14px}#v-backup .crow{flex-wrap:wrap;gap:8px}.im-bad{color:var(--rift)}</style>
+    <h2 class="vt">Backup</h2>
+    <p class="kick">Save this whole journal to one file, or bring a saved journal in</p>
+    <div class="panel">
+      <h3 class="sub">Save a backup</h3>
+      <p class="muted">One file with everything in this journal: notes, sessions, Codex, threads, loot, party, recaps and the link to the DM. Keep it safe, because anyone with the file can read the notes.</p>
+      <p class="muted" id="bkScope" hidden>This saves the campaign that’s open now. Open another one on the Campaigns tab to save it too.</p>
+      <div class="crow"><button type="button" class="btn primary" id="bkSave">Save a backup</button></div>
+      <p class="muted" id="bkSaveMsg" role="status" aria-live="polite"></p>
+      <div id="bkCopyRow" hidden><textarea id="bkOut" readonly aria-label="Backup text" hidden></textarea><div class="crow" style="margin-top:6px"><button type="button" class="btn" id="bkCopy">Copy the backup again</button></div></div>
+    </div>
+    <div class="panel">
+      <h3 class="sub">Bring in a backup</h3>
+      <p class="muted">Pick a backup saved from any Party Journal: another copy, another Claude account, or a DM’s app. Nothing here is deleted, and bringing the same backup in twice doesn’t double anything.</p>
+      <p><input type="file" id="bkFile" accept=".json,application/json,text/plain" aria-label="Pick a journal backup file"></p>
+      <details><summary class="muted">Or paste the backup text</summary><textarea id="bkIn" aria-label="Paste the backup text"></textarea><div class="crow" style="margin-top:6px"><button type="button" class="btn" id="bkPaste">Use this text</button></div></details>
+      <p class="muted" id="bkInMsg" role="status" aria-live="polite"></p>
+      <div id="bkWhat" hidden>
+        <p id="bkWhatT"></p>
+        <div class="crow"><button type="button" class="btn primary" id="bkHere">Add to this journal</button><button type="button" class="btn" id="bkNew" hidden>Add as a new campaign</button></div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -2361,7 +2387,7 @@ selfUpdater({ids:{drop:'suDrop',file:'suFile',res:'suRes',go:'suGo',yes:'suYes',
   prep:t=>{const mk='/*__HUB_'+'PRELINK__*/null';if(PJ_MAIN_PRE&&t.includes(mk))t=t.replace(mk,()=>JSON.stringify(PJ_MAIN_PRE).replace(/</g,'\\u003c'));return t}});
 
 /* ---------- Campaigns: several campaigns in one journal ---------- */
-let ROOTDB=null,CMPEDIT=null,PCFILE=null;
+let ROOTDB=null,CMPEDIT=null,PCFILE=null,CMPBK=null;
 function pcNs(db,pre){const m=p=>pre+String(p).replace(/^\/+/,'');return{doc:p=>db.doc(m(p)),collection:p=>db.collection(m(p))}}
 function pcGet(){try{const L=JSON.parse(localStorage.getItem('pj-camps')||'null');if(L&&Array.isArray(L.camps))return L}catch(e){}return{main:{},camps:[]}}
 function pcClean(L){return{main:{name:String((L.main||{}).name||'').slice(0,80),chars:(L.main||{}).chars||[]},
@@ -2389,7 +2415,7 @@ function pcRender(){
     '<button type="button" class="btn" data-pcedit="'+esc(c.key)+'"'+(S.canWrite?'':' disabled')+'>Edit</button></div>').join('');
 }
 function pcForm(c){
-  CMPEDIT=c;PCFILE=null;$('pcFT').textContent=c?'Edit '+c.name:'Add a campaign';
+  CMPEDIT=c;PCFILE=null;CMPBK=null;$('pcFT').textContent=c?'Edit '+c.name:'Add a campaign';
   $('pcName').value=c?c.name:'';$('pcChars').value=c?pcCharsText(c.chars):'';$('pcFile').value='';$('pcFileMsg').textContent='';$('pcParty').innerHTML='';$('pcMsg').textContent='';
   $('pcFileRow').hidden=!!(c&&c.main);$('pcSave').textContent=c?'Save changes':'Add campaign';$('pcCancel').hidden=!c;
   const d=$('pcDel');d.hidden=!c||!!c.main;d.textContent='Remove from the list';delete d.dataset.armed;
@@ -2408,8 +2434,11 @@ function pcWire(){
   });
   $('pcCancel').addEventListener('click',()=>pcForm(null));
   $('pcFile').addEventListener('change',async()=>{
-    const f=$('pcFile').files&&$('pcFile').files[0];PCFILE=null;$('pcParty').innerHTML='';if(!f)return;let t='';
+    const f=$('pcFile').files&&$('pcFile').files[0];PCFILE=null;CMPBK=null;$('pcParty').innerHTML='';if(!f)return;let t='';
     try{t=await f.text()}catch(e){$('pcFileMsg').textContent='Couldn’t read that file.';return}
+    {const bk=bkParse(t);if(bk){if(CMPEDIT){$('pcFileMsg').textContent='To bring a backup into a campaign you already have, open it and use its Backup tab.';return}
+      CMPBK=bk;PCFILE=bk.pre;$('pcFileMsg').textContent='Backup of '+(bk.campaign||'a journal')+': '+bkSummary(bk)+'. It all comes in when you add the campaign.';
+      if(!$('pcName').value.trim()&&bk.campaign)$('pcName').value=bk.campaign;if(!$('pcChars').value.trim()&&bk.chars.length)$('pcChars').value=pcCharsText(bk.chars);return}}
     if(!/PARTY JOURNAL \(player file\)/.test(t.slice(0,800))){$('pcFileMsg').textContent=/DM CAMPAIGN ASSISTANT/.test(t.slice(0,800))?'That’s the DM’s app, not a Party Journal file.':'That isn’t a Party Journal file from a DM.';return}
     const p=pcPreOf(t);if(!p){$('pcFileMsg').textContent='That file isn’t connected to a campaign. Add the campaign, then paste the journal link code.';return}
     PCFILE=p;$('pcFileMsg').textContent='Found '+(p.campaign||'a campaign')+'. It will be connected to that DM.';
@@ -2432,7 +2461,8 @@ function pcWire(){
         while(L.camps.some(y=>y.key===key))key=base+'-'+(i++);
         if(!(L.main&&L.main.name)&&(!PJC||!PJC.alt))L.main=Object.assign({},L.main,{name:CONFIG.campaign});
         L.camps.push({key,name,chars,pre:PCFILE||null,at:Date.now()});await pcPut(L);
-        if(chars[0])lsSetRaw('c:'+key+':pj-as',chars[0].id);toast('Added '+name+'. Opening it…');setTimeout(()=>pcOpen(key),600);return}
+        if(chars[0])lsSetRaw('c:'+key+':pj-as',chars[0].id);
+        if(CMPBK&&ROOTDB){await bkWrite(pcNs(ROOTDB,'c/'+key+'/'),CMPBK,t=>{msg.textContent=t},null);if(CMPBK.mine)lsSetRaw('c:'+key+':pj-as',CMPBK.mine)}toast('Added '+name+'. Opening it…');setTimeout(()=>pcOpen(key),600);return}
       msg.textContent='Saved.';pcForm(null);
     }catch(e){msg.textContent='Couldn’t save. Try again.'}
     $('pcSave').disabled=false;
@@ -2688,6 +2718,146 @@ function imWire(){
 }
 window.__imTest={split:imSplit,html:imHtml};
 imWire();
+}
+
+/* ---- journal backups: read a backup file safely, and write one into a journal's database ---- */
+const BK_KIND='party-journal-backup',BK_ID=/^[A-Za-z0-9_-]{1,100}$/;
+const bkObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const bkNew=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const bkPlain=x=>JSON.parse(JSON.stringify(x));
+function bkParse(text){
+  let b;try{b=JSON.parse(String(text||'').trim())}catch(e){return null}
+  if(!bkObj(b)||b.kind!==BK_KIND||!bkObj(b.data))return null;
+  const d=b.data,out={campaign:String(b.campaign||'').slice(0,80),saved:+b.saved||0,
+    chars:(Array.isArray(b.chars)?b.chars:[]).filter(c=>bkObj(c)&&c.name).slice(0,12).map(c=>({id:String(c.id||'').replace(/[^a-z0-9]/gi,'').slice(0,24)||'pc',name:String(c.name).slice(0,60),cls:String(c.cls||'').slice(0,60)})),
+    pre:null,mine:typeof b.mine==='string'?b.mine.slice(0,40):null,data:{}};
+  if(bkObj(b.pre)&&b.pre.cid&&b.pre.proof)out.pre={v:1,cid:String(b.pre.cid).slice(0,80),campaign:String(b.pre.campaign||'').slice(0,80),proof:String(b.pre.proof).slice(0,80),
+    chars:(Array.isArray(b.pre.chars)?b.pre.chars:[]).slice(0,40).filter(c=>bkObj(c)&&c.id&&c.name).map(c=>({id:String(c.id).slice(0,40),name:String(c.name).slice(0,60),cls:String(c.cls||'').slice(0,60)}))};
+  const list=(v,n)=>(Array.isArray(v)?v:bkObj(v)?Object.keys(v).map(k=>Object.assign({id:k},v[k])):[]).filter(bkObj).slice(0,n);
+  const D=out.data;
+  D.notes=list(d.notes,3000).filter(x=>typeof x.text==='string').map(x=>Object.assign({},x,{id:BK_ID.test(x.id)?x.id:bkNew('n')}));
+  D.ents=list(d.ents,3000).filter(x=>x.name).map(x=>Object.assign({},x,{id:BK_ID.test(x.id)?x.id:(String(x.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'').slice(0,60)||bkNew('e'))}));
+  D.recaps=list(d.recaps,1000).filter(x=>Number.isInteger(+x.n)&&+x.n>0).map(x=>Object.assign({},x,{n:+x.n}));
+  D.threads=list(d.threads,2000).map(x=>Object.assign({},x,{id:BK_ID.test(x.id)?x.id:bkNew('t')}));
+  D.loot=list(d.loot,2000).filter(x=>x.name).map(x=>Object.assign({},x,{id:BK_ID.test(x.id)?x.id:bkNew('l')}));
+  D.pcs=list(d.pcs,200).filter(x=>BK_ID.test(x.id));
+  D.sums=bkObj(d.sums)?Object.keys(d.sums).filter(k=>BK_ID.test(k)&&bkObj(d.sums[k])).slice(0,500).map(k=>[k,d.sums[k]]):[];
+  D.meta=bkObj(d.meta)?d.meta:null;D.purse=bkObj(d.purse)?d.purse:null;D.relay=bkObj(d.relay)?d.relay:null;D.appicon=bkObj(d.appicon)?d.appicon:null;
+  D.ignored=(Array.isArray(d.ignored)?d.ignored:[]).filter(x=>typeof x==='string').slice(0,2000);
+  return bkPlain(out);
+}
+function bkSummary(b){const D=b.data,n=(x,one,many)=>x?x+' '+(x===1?one:many):'';
+  return [n(D.notes.length,'note','notes'),n(D.ents.length,'Codex entry','Codex entries'),n(D.threads.length,'thread','threads'),n(D.recaps.length,'recap','recaps'),n(D.loot.length,'item','items'),n(D.pcs.length,'party member','party members')].filter(Boolean).join(', ')||'nothing saved yet'}
+/* have: what the journal already holds, when merging into one ({session,relay,purse,appicon,ignored}); null for a new, empty journal */
+async function bkWrite(db,b,say,have){
+  const D=b.data,jobs=[],strip=x=>{const c=Object.assign({},x);delete c.id;return c};
+  D.notes.forEach(x=>jobs.push(['notes/'+x.id,strip(x)]));
+  D.ents.forEach(x=>jobs.push(['entities/'+x.id,x]));
+  D.recaps.forEach(x=>jobs.push(['recaps/s'+x.n,x]));
+  D.threads.forEach(x=>jobs.push(['threads/'+x.id,strip(x)]));
+  D.loot.forEach(x=>jobs.push(['loot/'+x.id,strip(x)]));
+  D.pcs.forEach(x=>jobs.push(['pcs/'+x.id,strip(x)]));
+  D.sums.forEach(([k,v])=>jobs.push(['summaries/'+k,v]));
+  if(D.meta&&(!have||(+D.meta.session||0)>(+have.session||0)))jobs.push(['meta/current',D.meta]);
+  if(D.purse&&(!have||!have.purse||!Object.keys(have.purse).length))jobs.push(['meta/purse',D.purse]);
+  if(D.relay&&(!have||!have.relay))jobs.push(['meta/relay',D.relay]);
+  if(D.appicon&&(!have||!have.appicon))jobs.push(['meta/appicon',D.appicon]);
+  if(D.ignored.length)jobs.push(['meta/ignored',{names:[...new Set([...(have&&have.ignored||[]),...D.ignored])]}]);
+  let done=0,failed=0;
+  for(let i=0;i<jobs.length;i+=8){
+    await Promise.all(jobs.slice(i,i+8).map(([p,v])=>db.doc(p).set(bkPlain(v)).then(()=>{done++},()=>{failed++})));
+    if(say)say('Bringing in '+Math.min(jobs.length,i+8)+' of '+jobs.length+'…');
+  }
+  return{done,failed,total:jobs.length};
+}
+
+/* ============ Backup: save the whole journal to one file, or bring a saved journal in ============ */
+{
+const bq=i=>document.getElementById(i);
+let BKIN=null;
+const KIT=typeof ROOTDB!=='undefined';
+const bkSay=(id,t,bad)=>{const m=bq(id);m.textContent=t||'';m.classList.toggle('im-bad',!!bad)};
+const bkDate=t=>{try{return new Date(t).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}catch(e){return ''}};
+function bkBuild(){
+  let chars=(KIT&&typeof PJX!=='undefined'&&PJX&&Array.isArray(PJX.chars))?PJX.chars:[];
+  const mine=lsGet('pj-as',null)||lsGet('pj-mychar',null)||null;
+  if(!chars.length&&mine){const p=PCS.find(x=>x.id===mine);if(p)chars=[{id:p.id,name:p.name,cls:p.cls||''}]}
+  return bkPlain({kind:BK_KIND,v:1,journal:'2026.12.23',campaign:CONFIG.campaign,saved:Date.now(),chars,mine:typeof mine==='string'?mine:null,
+    pre:(KIT&&typeof PRELINK!=='undefined'&&PRELINK)||null,
+    data:Object.assign({},sharedBlob(),{relay:RELAY||null,appicon:(KIT&&typeof PJIC!=='undefined'&&PJIC)||null})});
+}
+function bkFile(){const d=new Date(),p=n=>String(n).padStart(2,'0');
+  return (String(CONFIG.campaign||'Party Journal').replace(/[\\/:*?"<>|]+/g,'').trim().slice(0,60)||'Party Journal')+' journal backup '+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.json'}
+async function bkCopy(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  const ta=bq('bkOut');ta.value=text;ta.hidden=false;ta.focus();ta.select();
+  try{if(document.execCommand('copy'))return true}catch(e){}
+  return false;
+}
+async function bkSave(){
+  const b=bkBuild(),text=JSON.stringify(b),n=b.data.notes.length;
+  if(!n&&!b.data.ents.length){bkSay('bkSaveMsg','There’s nothing in this journal to back up yet.',1);return}
+  const btn=bq('bkSave');btn.disabled=true;
+  try{
+    if(typeof DL!=='undefined'&&DL){try{const r=await DL.save({filename:bkFile(),data:new TextEncoder().encode(text)});
+      if(r&&r.status==='saved'){bkSay('bkSaveMsg','Saved '+bkFile()+' with '+bkSummary(bkParse(text))+'.');return}}
+      catch(e){if(e&&e.code==='declined'){bkSay('bkSaveMsg','');return}}}
+    const ok=await bkCopy(text);bq('bkCopyRow').hidden=false;BKOUT=text;
+    bkSay('bkSaveMsg',ok?'Copied the backup ('+bkSummary(bkParse(text))+'). Paste it into a note or document to keep it, or straight into Bring in a backup.':'This view can’t save files. Copy the text in the box and keep it somewhere safe.');
+  }finally{btn.disabled=false}
+}
+let BKOUT='';
+function bkTake(text,src){
+  const b=bkParse(text);BKIN=b;bq('bkWhat').hidden=!b;
+  if(!b){bkSay('bkInMsg',/PARTY JOURNAL|DM CAMPAIGN ASSISTANT/.test(String(text).slice(0,800))?'That’s an app file, not a backup. Pick the .json file from Save a backup.':'That isn’t a Party Journal backup. Pick the .json file from Save a backup.',1);return}
+  bq('bkWhatT').textContent=(b.campaign||'A journal')+(b.saved?', saved '+bkDate(b.saved):'')+': '+bkSummary(b)+(b.data.relay||b.pre?', and its link to the DM':'')+'.';
+  bkSay('bkInMsg','');
+  const here=bq('bkHere');here.textContent='Add to '+(CONFIG.campaign||'this journal');
+  bq('bkNew').hidden=!(KIT&&!window.__mj&&ROOTDB);
+}
+async function bkHere(){
+  const b=BKIN;if(!b)return;if(!S.canWrite){bkSay('bkInMsg','You can read this journal but not add to it.',1);return}
+  const btns=[bq('bkHere'),bq('bkNew')];btns.forEach(x=>x.disabled=true);
+  const empty=!S.notes.length&&!S.ents.length;
+  try{
+    if(DB){const r=await bkWrite(DB,b,t=>bkSay('bkInMsg',t),{session:cur(),relay:RELAY,purse:S.purse,appicon:(KIT&&typeof PJIC!=='undefined')?PJIC:null,ignored:S.ignored});
+      if(r.failed){bkSay('bkInMsg','Brought in '+r.done+' of '+r.total+'. Some didn’t save: try again, and nothing doubles.',1);return}}
+    else{const by=(a,x)=>{const m=new Map(a.map(y=>[y.id,y]));x.forEach(y=>m.set(y.id,y));return[...m.values()]},D=b.data;
+      S.notes=by(S.notes,D.notes).sort((a,c)=>(a.ts||0)-(c.ts||0));S.ents=by(S.ents,D.ents);S.loot=by(S.loot,D.loot);
+      D.recaps.forEach(r=>S.recaps[r.n]=r);D.threads.forEach(t=>S.threads[t.id]=t);D.pcs.forEach(p=>S.pcs[p.id]=p);D.sums.forEach(([k,v])=>S.sums[k]=v);
+      if(D.meta&&(+D.meta.session||0)>cur())S.meta=D.meta;if(D.purse&&!Object.keys(S.purse||{}).length)S.purse=D.purse;S.ignored=[...new Set([...S.ignored,...D.ignored])];
+      saveLocal();buildIndex();syncPCS();renderAll()}
+    if(b.mine&&!lsGet('pj-as',null))lsSet('pj-as',b.mine);
+    toast('Brought in '+bkSummary(b));bkSay('bkInMsg','Done. Everything from the backup is in this journal now.');bq('bkWhat').hidden=true;BKIN=null;
+    /* a fresh journal takes the backup's campaign name and characters */
+    if(KIT&&empty&&!window.__mj&&PJC&&!PJC.alt&&b.campaign){const L=pcGet();if(!(L.main&&L.main.name)){L.main={name:b.campaign,chars:b.chars};await pcPut(L);setTimeout(()=>pcOpen(''),700)}}
+  }catch(e){bkSay('bkInMsg',(e&&e.code==='quota_exceeded'?'The journal is full. ':'Couldn’t bring that in. ')+'Try again: nothing doubles.',1)}
+  finally{btns.forEach(x=>x.disabled=false)}
+}
+async function bkAsNew(){
+  const b=BKIN;if(!b||!KIT||!ROOTDB)return;if(!S.canWrite){bkSay('bkInMsg','You can read this journal but not add to it.',1);return}
+  const btns=[bq('bkHere'),bq('bkNew')];btns.forEach(x=>x.disabled=true);
+  try{
+    const L=pcGet(),names=new Set(pcAll().map(x=>x.name.toLowerCase()));let name=(b.campaign||'Restored journal').slice(0,70),k=2;
+    if(names.has(name.toLowerCase())){const base=name;name=base+' (backup)';while(names.has(name.toLowerCase()))name=base+' (backup '+(k++)+')'}
+    let base=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'').slice(0,40)||'campaign',key=base,i=2;
+    while(L.camps.some(y=>y.key===key))key=base+'-'+(i++);
+    L.camps.push({key,name,chars:b.chars,pre:b.pre,at:Date.now()});await pcPut(L);
+    const r=await bkWrite(pcNs(ROOTDB,'c/'+key+'/'),b,t=>bkSay('bkInMsg',t),null);
+    lsSetRaw('c:'+key+':pj-as',b.mine||(b.chars[0]&&b.chars[0].id)||'');
+    toast(r.failed?'Added '+name+', but '+r.failed+' things didn’t save. Bring the backup in again from its Backup tab.':'Added '+name+'. Opening it…');setTimeout(()=>pcOpen(key),900);
+  }catch(e){bkSay('bkInMsg','Couldn’t add it. Try again.',1);btns.forEach(x=>x.disabled=false)}
+}
+function bkWire(){
+  if(!bq('bkSave'))return;
+  bq('bkSave').addEventListener('click',bkSave);
+  bq('bkCopy').addEventListener('click',async()=>{const ok=await bkCopy(BKOUT);bkSay('bkSaveMsg',ok?'Copied.':'Select the text in the box and copy it.',!ok)});
+  bq('bkFile').addEventListener('change',async()=>{const f=bq('bkFile').files&&bq('bkFile').files[0];if(!f)return;let t='';try{t=await f.text()}catch(e){bkSay('bkInMsg','Couldn’t read that file.',1);return}bq('bkFile').value='';bkTake(t,'file')});
+  bq('bkPaste').addEventListener('click',()=>{const t=bq('bkIn').value;if(!t.trim()){bq('bkIn').focus();return}bkTake(t,'paste')});
+  bq('bkHere').addEventListener('click',bkHere);bq('bkNew').addEventListener('click',bkAsNew);
+  bq('bkScope').hidden=!(KIT&&!window.__mj&&pcAll().length>1);
+}
+bkWire();
 }
 
 boot();
