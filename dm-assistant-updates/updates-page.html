@@ -126,6 +126,17 @@ svg{display:block;width:100%;height:auto;max-width:340px;margin:0 auto}
       <div class="row"><a class="btn" id="jdl" href="#" style="background:var(--wax);border-color:var(--wax);color:#fff">Download the journal file</a></div>
       <p class="small">New player? The easiest start is the journal file your DM downloads for your campaign, which comes connected. With this blank file, install it, then paste the journal link code your DM copies from Session Relay (Campaign &amp; invites).</p>
     </div>
+    <div class="path" id="notes" style="margin-top:16px">
+      <div class="who">No DM needed</div>
+      <h3>Just want a notes journal?</h3>
+      <p>The Party Journal works on its own for anyone who wants tidier game notes. Write what happens, and it links names, places and items, files them in a Codex, groups notes by session, and keeps recaps and open threads. You can bring in notes from Google Docs, Word, PDFs or photos, keep several games in one journal, and save a backup any time.</p>
+      <ol>
+        <li><a class="a-jdl" href="#">Download the journal file</a>.</li>
+        <li>Open a chat with Claude on claude.ai, attach the file and say:<span class="say">Install this Party Journal kit as an artifact.</span></li>
+        <li>Open the link Claude gives you and start writing. Start on the <b>How to use</b> tab for a 1-minute tour.</li>
+      </ol>
+      <p class="small">You can ignore <b>Send notes to the DM</b>. If you later join a game that uses Session Relay, paste that DM’s journal link code there and the journal connects.</p>
+    </div>
   </section>
 
   <section>
@@ -159,6 +170,7 @@ svg{display:block;width:100%;height:auto;max-width:340px;margin:0 auto}
   document.getElementById('jver').textContent = 'Journal version ' + JOURNAL[0];
   document.getElementById('jnote').textContent = 'Released ' + JOURNAL[1] + '.';
   document.getElementById('jdl').href = JOURNAL_DOWNLOAD;
+  document.querySelectorAll('.a-jdl').forEach(a => { a.href = JOURNAL_DOWNLOAD; });
   document.getElementById('log').innerHTML = RELEASES.map(([v, d, t], i) =>
     '<li><div><b>' + esc(v) + '</b>' + (i ? '' : '<span class="new">Newest</span>') + '</div><div>' + esc(t) + '</div></li>').join('');
 }
