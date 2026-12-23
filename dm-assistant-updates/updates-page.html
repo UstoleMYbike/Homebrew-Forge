@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DM Campaign Assistant updates</title>
+<meta name="claude:search" content="The updates page for the DM Campaign Assistant, a D&amp;D campaign hub, and its player Party Journal. It shows the newest versions, download buttons for both update files, steps to install or update with Claude, and what changed in each release. Dark parchment-and-brass styling like a campaign binder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17130f;--panel:#211b16;--card:#2a231c;--line:#3a332a;--ink:#e8dfc8;--dim:#a89e87;--brass:#b58a4a;--hi:#d9ac68;--wax:#c2564f;--moss:#7fa17c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
+a{color:var(--hi)}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:#120f0c;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:44px 40px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-block:28px}}
+h1{font:600 clamp(32px,5vw,48px)/1.05 Cinzel,serif;color:var(--hi);margin:0 0 12px;text-wrap:balance}
+h2{font:600 22px/1.2 Cinzel,serif;color:var(--hi);margin:0 0 12px}
+h3{font:600 17px/1.3 Cinzel,serif;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--dim);font-size:18px}
+.latest{background:var(--panel);border:1px solid var(--brass);border-radius:14px;padding:22px}
+.badge{display:inline-block;font:600 15px Cinzel,serif;color:#1a140e;background:var(--brass);border-radius:20px;padding:4px 14px;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:9px;border:1px solid var(--brass);background:var(--brass);color:#1a140e;font:600 17px Spectral,serif;text-decoration:none}
+.btn:hover{background:var(--hi)}
+.btn.ghost{background:none;color:var(--hi)}
+.btn.ghost:hover{background:rgba(217,172,104,.1)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.small{font-size:14px;color:var(--dim)}
+main{padding:36px 0 60px}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 36px}
+@media(max-width:860px){.paths{grid-template-columns:minmax(0,1fr)}}
+.path{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.path .who{font:600 13px Spectral,serif;color:var(--brass);margin-bottom:4px}
+ol{margin:6px 0 0;padding-left:1.25em}
+li{margin:0 0 8px}
+.say{display:block;margin-top:4px;padding:6px 10px;border-left:3px solid var(--brass);background:rgba(217,172,104,.07);font-style:italic}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 18px;border-top:1px solid var(--line);padding:14px 0;margin:0}
+.log li:first-child{border-top:0}
+.log b{font:600 16px Cinzel,serif;color:var(--hi)}
+.log .new{color:var(--moss);font-size:13px;display:block}
+@media(max-width:560px){.log li{grid-template-columns:minmax(0,1fr)}}
+section{margin:0 0 36px}
+.note{border:1px dashed var(--line);border-radius:12px;padding:16px 18px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px}
+svg{display:block;width:100%;height:auto;max-width:340px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <h1>DM Campaign Assistant updates</h1>
+      <p class="lead">Get the newest version of the DM Campaign Assistant here, whether you’re installing it for the first time or updating the one you have. Your saved campaign stays where it is.</p>
+      <div class="latest">
+        <span class="badge" id="ver">Version</span>
+        <p id="verNote" class="small"></p>
+        <div class="row">
+          <a class="btn" id="dl" href="#">Download the update file</a>
+          <a class="btn ghost" href="#steps">How to install it</a>
+        </div>
+        <p class="small">The file is about 1.6 MB and holds no one’s campaign. It downloads from the project’s public GitHub page; no GitHub account needed.</p>
+      </div>
+    </div>
+    <svg viewBox="0 0 300 260" role="img" aria-label="A brass-bound campaign binder with an update arrow">
+      <rect x="40" y="30" width="190" height="210" rx="14" fill="#2a231c" stroke="#3a332a" stroke-width="3"/>
+      <rect x="40" y="30" width="30" height="210" rx="10" fill="#b58a4a"/>
+      <rect x="70" y="30" width="160" height="210" fill="#d9ac68"/>
+      <rect x="84" y="30" width="146" height="210" fill="#b58a4a"/>
+      <path d="M190 30v78l13-12 13 12V30z" fill="#c2564f"/>
+      <g stroke="#17130f" stroke-width="7" stroke-linecap="round"><path d="M108 84h52M108 108h52"/></g>
+      <circle cx="152" cy="170" r="28" fill="none" stroke="#17130f" stroke-width="6"/>
+      <path d="M152 148l19 11v22l-19 11-19-11v-22z" fill="none" stroke="#17130f" stroke-width="5"/>
+      <circle cx="238" cy="196" r="40" fill="#17130f" stroke="#7fa17c" stroke-width="5"/>
+      <path d="M238 172v38M222 196l16 16 16-16" fill="none" stroke="#7fa17c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="steps">
+    <h2>Pick what you’re doing</h2>
+    <div class="paths">
+      <div class="path">
+        <div class="who">New DM</div>
+        <h3>Install it</h3>
+        <ol>
+          <li>Download the update file above.</li>
+          <li>Open a chat with Claude on claude.ai and attach the file.</li>
+          <li>Say:<span class="say">Install this DM Campaign Assistant kit as an artifact.</span></li>
+          <li>Open the link Claude gives you. Start on the <b>How to use</b> tab.</li>
+        </ol>
+      </div>
+      <div class="path">
+        <div class="who">DM who already has it</div>
+        <h3>Update it</h3>
+        <ol>
+          <li>Open your app’s <b>Version</b> tab and press <b>Get the newest update</b>.</li>
+          <li>Pick the file you downloaded (or drag it in) and press <b>Update now</b>. Everything you’ve saved stays, and players on your shared hub get it on their next visit.</li>
+          <li>No “Update in two steps” box yet (versions before December 22)? Attach the file in a chat with Claude and say:<span class="say">Update my DM Campaign Assistant artifact with this file.</span> After that, the box is there for next time.</li>
+        </ol>
+      </div>
+      <div class="path">
+        <div class="who">Player</div>
+        <h3>Party Journal</h3>
+        <ol>
+          <li>Using your DM’s hub? You get updates on your own, nothing to do.</li>
+          <li>Using your own Party Journal? On its <b>Version</b> tab, press <b>Get the newest update</b>, then pick the file and press <b>Update now</b>.</li>
+          <li>No such box yet? Download the file in the <a href="#journal">Party Journal</a> section below, attach it in a chat with Claude and say:<span class="say">Update my Party Journal artifact with this file.</span> Your notes and your link to the DM stay.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">Want it in its own window? Open the assistant or your journal in the Claude desktop app and press <b>Install as app</b> at the top right. It’s the same campaign, and it picks up updates the same way.</p>
+  </section>
+
+  <section id="journal">
+    <h2>Party Journal</h2>
+    <div class="latest" style="border-color:var(--wax)">
+      <span class="badge" id="jver" style="background:var(--wax);color:#fff">Journal version</span>
+      <p class="small" id="jnote"></p>
+      <p>For players who keep their own Party Journal. One file works for every campaign: it updates a journal you already have, and your notes and link to the DM stay. Check your version on the journal’s <b>Version</b> tab. Play in more than one campaign? Add them all on the journal’s <b>Campaigns</b> tab instead of keeping several journals.</p>
+      <div class="row"><a class="btn" id="jdl" href="#" style="background:var(--wax);border-color:var(--wax);color:#fff">Download the journal file</a></div>
+      <p class="small">New player? The easiest start is the journal file your DM downloads for your campaign, which comes connected. With this blank file, install it, then paste the journal link code your DM copies from Session Relay (Campaign &amp; invites).</p>
+    </div>
+    <div class="path" id="notes" style="margin-top:16px">
+      <div class="who">No DM needed</div>
+      <h3>Just want a notes journal?</h3>
+      <p class="small">Sharing it with players? Send them the <a href="https://claude.ai/artifact/3m5WjorLDRNLh4TuyU3nWZ">Party Journal page</a>, which is just about the journal.</p>
+      <p>The Party Journal works on its own for anyone who wants tidier game notes. Write what happens, and it links names, places and items, files them in a Codex, groups notes by session, and keeps recaps and open threads. You can bring in notes from Google Docs, Word, PDFs or photos, keep several games in one journal, and save a backup any time.</p>
+      <ol>
+        <li><a class="a-jdl" href="#">Download the journal file</a>.</li>
+        <li>Open a chat with Claude on claude.ai, attach the file and say:<span class="say">Install this Party Journal kit as an artifact.</span></li>
+        <li>Open the link Claude gives you and start writing. Start on the <b>How to use</b> tab for a 1-minute tour.</li>
+      </ol>
+      <p class="small">You can ignore <b>Send notes to the DM</b>. If you later join a game that uses Session Relay, paste that DM’s journal link code there and the journal connects.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What changed</h2>
+    <ul class="log" id="log"></ul>
+  </section>
+</main>
+<footer><div class="wrap">Version numbers are release dates, so a bigger number is newer. This page is updated with each release.</div></footer>
+
+<script>
+{
+  /* Update these two for each release. */
+  const DOWNLOAD = 'https://github.com/UstoleMYbike/Homebrew-Forge/releases/latest/download/dm-campaign-assistant-update.html';
+  const JOURNAL_DOWNLOAD = 'https://github.com/UstoleMYbike/Homebrew-Forge/releases/latest/download/party-journal-update.html';
+  const JOURNAL = ['2026.12.23', 'December 23, 2026'];
+  const RELEASES = [
+    ['2026.12.23', 'December 23, 2026', 'Every Party Journal has a Backup tab: save the whole journal to one file and bring it into another journal, a new campaign, or a DM’s My Journals. Every Party Journal can Bring in notes: paste from Google Docs or Word, or pick a PDF, Word file or photos, and they become separate notes to check before adding. Sort with Claude tidies them and reads handwriting. Party Journal 2026.12.23: a Campaigns tab, so a player in several campaigns keeps them all in one journal, each with its own characters, notes and DM. My Journals tab for DMs who play in other campaigns: a Party Journal for each campaign, with your own characters, all inside the assistant. Session Relay: the Paste a turn-in box is always open and bigger, and a turn-in is added as soon as you paste it, and its copy buttons work in the desktop app.'],
+    ['2026.12.22', 'December 22, 2026', 'Install as app: open the assistant in its own window, with its own icon, from the Claude desktop app. The player Party Journal file can be installed as an app too, and a newer journal file updates a player’s journal without losing notes. A link to this updates page in the Version tab. The Party Journal gets a Version tab and its own update file here. Each campaign can have its own app icon (initials, an emblem and color, or your own picture), and players can pick one for their journal. Update in two steps from the Version tab, with no Claude chat needed.'],
+    ['2026.12.21', 'December 21, 2026', 'Ready to compile in Session Relay: see who has turned in notes, remind the rest, mark the session ready, and get told about late notes. The DM’s Party Journal tab is a hand-out page with the player file, a walkthrough and Show the journal. The Version tab.'],
+    ['2026.12.20', 'December 20, 2026', 'Newer Party Journal for players: How to use tour, Catch me up, Wrap up that stays open until the next session, change session number, Undo, “new since your last visit” badges and Download PDF for recaps.'],
+    ['2026.12.17', 'December 17, 2026', 'Campaign Builder tab with Start my Command Center. Character Arcs in the Command Center. Newer Campaign Shops (towns, Shop Directory, stock from the Item Vault).'],
+    ['2026.12.15', 'December 15, 2026', 'Campaign Shops plugin. Newer Homebrew Forge with Send to a shop.'],
+    ['2026.12.13', 'December 13, 2026', 'Player suggestions moved into the Codex tab.'],
+    ['2026.12.10', 'December 10, 2026', 'First release: Command Center, Session Relay, Party Journal, Codex, Continuity Check, Homebrew Forge, How to use, and the player journal file.']
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const [v, d] = RELEASES[0];
+  document.getElementById('ver').textContent = 'Version ' + v;
+  document.getElementById('verNote').textContent = 'Released ' + d + '. The newest version.';
+  document.getElementById('dl').href = DOWNLOAD;
+  document.getElementById('jver').textContent = 'Journal version ' + JOURNAL[0];
+  document.getElementById('jnote').textContent = 'Released ' + JOURNAL[1] + '.';
+  document.getElementById('jdl').href = JOURNAL_DOWNLOAD;
+  document.querySelectorAll('.a-jdl').forEach(a => { a.href = JOURNAL_DOWNLOAD; });
+  document.getElementById('log').innerHTML = RELEASES.map(([v, d, t], i) =>
+    '<li><div><b>' + esc(v) + '</b>' + (i ? '' : '<span class="new">Newest</span>') + '</div><div>' + esc(t) + '</div></li>').join('');
+}
+</script>
+</body>
+</html>

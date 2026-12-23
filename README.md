@@ -1,5 +1,13 @@
 # Homebrew Forge
 
+> ### Party Journal and DM Campaign Assistant
+> Two free tools that run in your own Claude account:
+>
+> - **[Party Journal](https://claude.ai/artifact/3m5WjorLDRNLh4TuyU3nWZ)**: a notes journal for tabletop RPG players. It links names, keeps a Codex, groups notes by session and writes recaps. No DM needed. [Download the journal file](https://github.com/UstoleMYbike/Homebrew-Forge/releases/latest/download/party-journal-update.html), attach it in a Claude chat and say *"Install this Party Journal kit as an artifact."*
+> - **[DM Campaign Assistant](https://claude.ai/artifact/BhfQztKQGK5vTEdtZ3zbgz)**: a campaign hub for DMs, with the Command Center, Session Relay, Codex, Homebrew Forge and more. [Download it](https://github.com/UstoleMYbike/Homebrew-Forge/releases/latest/download/dm-campaign-assistant-update.html), attach it in a Claude chat and say *"Install this DM Campaign Assistant kit as an artifact."*
+>
+> Both pages have the full steps, what's new and how to update. More in [dm-assistant-updates](dm-assistant-updates/README.md).
+
 A mobile-first PWA that generates D&D 5e homebrew — magic items, spells, monsters
 and feats — from a freeform description, using a **local LLM**. No cloud API, no
 API key, no backend, no accounts. Everything runs on your own machine, so your

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party Journal</title>
+<meta name="claude:search" content="A page to get the Party Journal, a free notes journal for tabletop RPG players that installs into your own Claude account. It explains what the journal does, has a download button for the journal file and three steps to install it with Claude, plus how to update it. No DM or campaign app needed. Dark parchment-and-brass styling with a drawing of an open journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17130f;--panel:#211b16;--card:#2a231c;--line:#3a332a;--ink:#e8dfc8;--dim:#a89e87;--brass:#b58a4a;--hi:#d9ac68;--wax:#c2564f;--moss:#7fa17c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
+a{color:var(--hi)}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:#120f0c;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center;padding-block:48px 44px}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr);padding-block:28px;gap:20px}}
+h1{font:600 clamp(36px,6vw,52px)/1.05 Cinzel,serif;color:var(--hi);margin:0 0 14px}
+h2{font:600 24px/1.2 Cinzel,serif;color:var(--hi);margin:0 0 14px}
+h3{font:600 17px/1.3 Cinzel,serif;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:19px;color:var(--ink)}
+.dim{color:var(--dim)}
+.small{font-size:14px;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:9px;border:1px solid var(--wax);background:var(--wax);color:#fff;font:600 18px Spectral,serif;text-decoration:none}
+.btn:hover{background:#d4655d}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 8px}
+.badge{display:inline-block;font:600 14px Cinzel,serif;color:#1a140e;background:var(--brass);border-radius:20px;padding:3px 12px}
+main{padding:40px 0 60px}
+section{margin:0 0 44px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 20px 16px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--wax);color:#fff;font:600 19px Cinzel,serif;margin-bottom:12px}
+.say{display:block;margin-top:8px;padding:8px 12px;border-left:3px solid var(--brass);background:rgba(217,172,104,.08);font-style:italic}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 36px}
+@media(max-width:700px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feat{border-top:1px solid var(--line);padding:14px 0}
+.feat h3{color:var(--hi)}
+.feat p{margin:0;color:var(--dim)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+ol{margin:6px 0 0;padding-left:1.25em}li{margin:0 0 8px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font:600 17px Spectral,serif;color:var(--ink);min-height:32px}
+details p{margin:8px 0 0;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px}
+svg{display:block;width:100%;height:auto;max-width:500px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <h1>Party Journal</h1>
+      <p class="lead">A notes journal for tabletop RPG players. Write what happened at the table, and it links the names, files them in a Codex, keeps each session’s notes together, and writes recaps when you want them.</p>
+      <p class="dim">It installs into your own Claude account, so your notes are yours. No DM, campaign app or sign-up needed.</p>
+      <div class="row"><a class="btn" id="dl" href="#">Download the journal file</a><span class="badge" id="ver">Version</span></div>
+      <p class="small">Then follow the three steps below. You need a Claude account.</p>
+    </div>
+    <svg viewBox="0 0 500 340" role="img" aria-label="An open journal with notes in which names are linked and a Codex card for one of them">
+      <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#e9dcbc"/><stop offset=".5" stop-color="#d8c79f"/><stop offset="1" stop-color="#e9dcbc"/></linearGradient></defs>
+      <path d="M20 46 Q130 20 250 46 Q370 20 480 46 V306 Q370 282 250 306 Q130 282 20 306Z" fill="#5a2b25"/>
+      <path d="M34 50 Q140 30 248 54 V298 Q140 276 34 296Z" fill="url(#pg)"/>
+      <path d="M252 54 Q360 30 466 50 V296 Q360 276 252 298Z" fill="url(#pg)"/>
+      <path d="M250 50 V302" stroke="#9b8660" stroke-width="2"/>
+      <g font-family="Spectral, Georgia, serif" font-size="15" fill="#3a2e20">
+        <text x="54" y="84" font-family="Cinzel, serif" font-size="17" fill="#7a2c26">Session 4</text>
+        <text x="54" y="114">We met a ferryman,</text>
+        <text x="54" y="136"><tspan fill="#8a3d1d" text-decoration="underline">Oskar</tspan>, who swears the</text>
+        <text x="54" y="158">bridge was cut on purpose.</text>
+        <text x="54" y="190">A black feather lay on</text>
+        <text x="54" y="212">the toll box at <tspan fill="#8a3d1d" text-decoration="underline">Saltmere</tspan>.</text>
+        <text x="54" y="244">Lead: check the old mill.</text>
+      </g>
+      <g font-family="Spectral, Georgia, serif" fill="#3a2e20">
+        <text x="272" y="84" font-family="Cinzel, serif" font-size="17" fill="#7a2c26">Codex</text>
+        <rect x="272" y="98" width="174" height="74" rx="8" fill="#f3ead3" stroke="#b58a4a"/>
+        <text x="284" y="122" font-size="16" font-weight="600">Oskar</text>
+        <text x="284" y="142" font-size="13" fill="#6b5a40">Person · ferryman</text>
+        <text x="284" y="160" font-size="13" fill="#6b5a40">In 3 notes, sessions 2 to 4</text>
+        <text x="272" y="204" font-family="Cinzel, serif" font-size="17" fill="#7a2c26">Open threads</text>
+        <text x="272" y="230" font-size="14">◆ Who cut the bridge ropes?</text>
+        <text x="272" y="252" font-size="14">◆ Why a black feather?</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Get it in three steps</h2>
+    <div class="steps">
+      <div class="step"><h3>Download the file</h3><p>Press <a href="#" class="a-dl">Download the journal file</a>. It’s one file, about a quarter of a megabyte.</p></div>
+      <div class="step"><h3>Give it to Claude</h3><p>Open a new chat on claude.ai or in the Claude app, attach the file and say:<span class="say">Install this Party Journal kit as an artifact.</span></p></div>
+      <div class="step"><h3>Start writing</h3><p>Open the link Claude gives you. The <b>How to use</b> tab has a 1-minute tour. Bookmark the link, or in the Claude desktop app press <b>Install as app</b>.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="feats">
+      <div class="feat"><h3>Notes that organize themselves</h3><p>Type what happened. Names of people, places and items become links, and each session’s notes stay together.</p></div>
+      <div class="feat"><h3>A Codex of everything you’ve met</h3><p>Every name gets a page that shows where it turned up and what you learned, so you never ask “who was that again?”</p></div>
+      <div class="feat"><h3>Recaps and open threads</h3><p>Claude writes a recap of a session or the whole story, and keeps a list of mysteries and leads still to follow.</p></div>
+      <div class="feat"><h3>Bring in notes you already have</h3><p>Paste from Google Docs or Word, or pick a PDF, Word file or photos of handwritten notes. They become separate notes you check first.</p></div>
+      <div class="feat"><h3>Several games, one journal</h3><p>Play more than one campaign or character? Add them all on the Campaigns tab and switch at the top.</p></div>
+      <div class="feat"><h3>Party, loot and backups</h3><p>Track the party and who carries what, share the journal with friends at your table, and save a backup file any time.</p></div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>Already have one?</h2>
+      <ol>
+        <li>Download the newest journal file above.</li>
+        <li>In your journal, open the <b>Version</b> tab and press <b>Get the newest update</b>.</li>
+        <li>Pick the file and press <b>Update now</b>. Your notes stay.</li>
+      </ol>
+      <p class="small">No such button in your journal yet? Attach the file in a Claude chat and say “Update my Party Journal artifact with this file.”</p>
+    </div>
+    <div class="card">
+      <h2>Is your DM using the DM Campaign Assistant?</h2>
+      <p>Then ask your DM for the journal file for your campaign: it comes already connected, so your notes can go straight to your DM. Using this blank one instead? Paste the journal link code your DM gives you under <b>Send notes to the DM</b>.</p>
+      <p class="small">Not using it? Nothing to do: that panel just stays empty. DMs can get the DM Campaign Assistant on <a href="https://claude.ai/artifact/BhfQztKQGK5vTEdtZ3zbgz">its updates page</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Does it cost anything?</summary><p>The journal is free. It runs in your Claude account, and the Claude features (recaps, sorting notes, reading photos) use your Claude usage like any chat.</p></details>
+    <details><summary>Who can see my notes?</summary><p>Only you, unless you share your journal’s link from Claude. People you share it with can read the journal, and add notes if you let them, which suits a group at the same table.</p></details>
+    <details><summary>Does it work on my phone?</summary><p>Yes. Open your journal’s link in the Claude app or a phone browser while signed in to Claude.</p></details>
+    <details><summary>What if Claude says it can’t install the file?</summary><p>Make sure you attached the downloaded file itself, then say again: “Install this Party Journal kit as an artifact.” If you’re signed out, sign in first.</p></details>
+  </section>
+</main>
+<footer><div class="wrap">Version numbers are release dates, so a bigger number is newer. The download is always the newest version.</div></footer>
+
+<script>
+{
+  /* Update these for each journal release. */
+  const DOWNLOAD = 'https://github.com/UstoleMYbike/Homebrew-Forge/releases/latest/download/party-journal-update.html';
+  const VERSION = ['2026.12.23', 'December 23, 2026'];
+  document.getElementById('dl').href = DOWNLOAD;
+  document.querySelectorAll('.a-dl').forEach(a => { a.href = DOWNLOAD; });
+  const v = document.getElementById('ver');
+  v.textContent = 'Version ' + VERSION[0];
+  v.title = 'Released ' + VERSION[1];
+}
+</script>
+</body>
+</html>
