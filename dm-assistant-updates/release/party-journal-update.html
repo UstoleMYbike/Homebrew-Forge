@@ -3,6 +3,7 @@
 <!DOCTYPE html>
 <!DOCTYPE html>
 <!DOCTYPE html>
+<!DOCTYPE html>
 <!--
 =====================================================================
  PARTY JOURNAL (blank player file) — install or update kit
@@ -41,7 +42,7 @@
  1. Publish this file unchanged, from the file rather than retyped,
     as a new artifact titled "Party Journal" (icon: book).
  2. Declare exactly these capabilities on it:
-    {"db":{},"user":{"scopes":["profile"]},"sample":{},"downloads":{},"desktop":{},"artifact":{}}
+    {"db":{},"user":{"scopes":["profile"]},"sample":{"images":true},"downloads":{},"desktop":{},"artifact":{}}
  3. Give the person the link and tell them to connect it with the
     journal link code from their DM. Also give them the updates page:
     https://claude.ai/artifact/BhfQztKQGK5vTEdtZ3zbgz
@@ -444,6 +445,33 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
           <div class="asHint" id="asHint" hidden>Writing as “Just me”. Pick your character in “Writing as” so the note lands in your own journal.</div>
           <div class="notice" id="writeNote" hidden></div>
         </div>
+        <div class="im-bar"><button type="button" class="btn" id="imOpen" aria-expanded="false" aria-controls="imBox">Bring in notes</button><span class="muted">from Google Docs, Word, a PDF or photos</span></div>
+        <div class="compose" id="imBox" hidden>
+          <style>.im-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}#imBox{margin-top:6px}#imBox.im-over{outline:2px dashed var(--rift);outline-offset:3px}
+#imIn{min-height:170px}.im-tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}.im-file{display:inline-flex;align-items:center;gap:6px}
+.im-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}.im-row textarea{min-height:56px;font-size:15px}
+.im-s{display:inline-flex;align-items:center;gap:3px;font-size:13px;color:var(--muted,inherit)}.im-s input{width:58px;padding:6px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--ground);color:inherit}
+.im-row input[type=checkbox],.im-chip input{width:20px;height:20px;margin-top:8px}.im-chip{display:flex;gap:8px;align-items:flex-start;padding:6px 0}.im-chip input{margin-top:2px}
+#imMsg{min-height:1.4em;margin:8px 0}#imMsg.im-bad{color:var(--rift)}#imList{max-height:min(60vh,640px);overflow:auto}</style>
+          <div class="crow" style="flex-wrap:wrap;gap:8px"><b style="font-size:17px">Bring in notes</b><span class="grow"></span><button type="button" class="btn" id="imClose">Close</button></div>
+          <p class="muted" style="margin:6px 0 10px">Paste from Google Docs, Word, a notes app or Discord, or pick a file. The journal splits it into notes at blank lines, bullets and headings, and headings like “Session 3” set the session. You check every note before it’s added.</p>
+          <textarea id="imIn" aria-label="Paste notes here" placeholder="Paste your notes here"></textarea>
+          <div class="im-tools">
+            <label class="im-file">Or pick a file <input type="file" id="imFile" multiple accept=".pdf,.docx,.doc,.txt,.md,.markdown,.rtf,.odt,.pages,application/pdf,text/plain,image/*" aria-label="Pick a PDF, Word, text file or photos"></label>
+            <label class="im-file"><input type="checkbox" id="imOne"> Keep it as one note</label>
+            <button type="button" class="btn" id="imAi" hidden>Sort with Claude</button>
+          </div>
+          <p class="muted" style="margin:0">Files: PDF, Word (.docx), text. In Google Docs: File, Download, then Microsoft Word or PDF. Photos of handwritten notes and scanned PDFs are read by <b>Sort with Claude</b>, which also tidies messy notes and suggests Codex entries and open threads.</p>
+          <p class="muted" id="imImgs" role="status"></p>
+          <p class="muted" id="imMsg" role="status" aria-live="polite"></p>
+          <div id="imPrev" hidden>
+            <p class="muted" id="imCount"></p>
+            <div id="imList"></div>
+            <div id="imCx" hidden><h3 class="sub" style="margin-top:12px">New for the Codex</h3><div id="imCxList"></div></div>
+            <div id="imTh" hidden><h3 class="sub" style="margin-top:12px">Open threads</h3><div id="imThList"></div></div>
+            <div class="crow" style="margin-top:10px"><span class="grow"></span><button type="button" class="btn primary" id="imAdd">Add to journal</button></div>
+          </div>
+        </div>
 
         <div class="feedhead">
           <h3 class="sub" id="feedTitle">Session 1 so far</h3>
@@ -568,7 +596,7 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
     <div class="panel">
       <h3 class="sub">What changed</h3>
       <ul style="margin:0;padding-left:1.2em;max-width:70ch">
-        <li><b>2026.12.23</b>: Campaigns tab: keep several campaigns in this one journal, each with its own characters, notes and DM, and switch at the top.</li>
+        <li><b>2026.12.23</b>: <b>Bring in notes</b> under the note box: paste from Google Docs or Word, or pick a PDF, Word file or photos, and they become separate notes you check first. <b>Sort with Claude</b> tidies them and reads handwriting. Campaigns tab: keep several campaigns in this one journal, each with its own characters, notes and DM, and switch at the top.</li>
         <li><b>2026.12.22</b>: Update in two steps from this tab, no Claude chat needed. Install as app from the Claude desktop app. A different app icon for each campaign: your DM’s, the campaign’s initials, an emblem or your own picture. This Version tab. Newer journal files can update your journal without losing notes, from the updates page or from your DM.</li>
         <li><b>2026.12.20</b>: How to use tour, Catch me up, Wrap up that stays open until the next session, change session number, Undo, “new since your last visit” badges and Download PDF for recaps.</li>
         <li><b>2026.12.10</b>: First release, with Send notes to the DM by code and Bring in the DM’s recap.</li>
@@ -2423,6 +2451,245 @@ if(window.__mj){/* inside the DM's hub: updates and the app icon come with the h
   const ic=document.getElementById('pjIcon');if(ic&&ic.closest('.panel'))ic.closest('.panel').hidden=true;
 }
 if(VIEW&&!document.getElementById('v-'+VIEW))VIEW='journal';
+/* ============ Bring in notes: paste, a file (PDF, Word, text), or photos read by Claude ============ */
+{
+const IM={notes:[],codex:[],threads:[],imgs:[],src:'',busy:false};
+const imq=i=>document.getElementById(i);
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const imSay=(t,bad)=>{const m=imq('imMsg');m.textContent=t||'';m.classList.toggle('im-bad',!!bad)};
+function imLoad(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+let pdfReady=null;
+function imPdf(){if(!pdfReady)pdfReady=(async()=>{await imLoad(PDFJS+'pdf.worker.min.js');await imLoad(PDFJS+'pdf.min.js');return window.pdfjsLib})().catch(e=>{pdfReady=null;throw e});return pdfReady}
+
+/* --- pasted HTML (Google Docs, Word, web pages) to plain text that keeps bullets and headings --- */
+function imHtml(html){
+  const d=new DOMParser().parseFromString(html,'text/html');let out='';
+  const nl=()=>{if(out&&!out.endsWith('\n'))out+='\n'},para=()=>{nl();if(out&&!out.endsWith('\n\n'))out+='\n'};
+  const walk=(n,lvl,inLi)=>{for(const c of n.childNodes){
+    if(c.nodeType===3){out+=c.nodeValue.replace(/\s+/g,' ');continue}
+    if(c.nodeType!==1)continue;const t=c.localName;
+    if(/^(script|style|head|title|meta|link|noscript|template)$/.test(t))continue;
+    if(t==='br'){out+='\n';continue}
+    if(/^h[1-6]$/.test(t)){para();out+='# ';walk(c,lvl,true);para();continue}
+    if(t==='ul'||t==='ol'){nl();walk(c,lvl+1,false);if(!lvl)para();continue}
+    if(t==='li'){nl();out+='  '.repeat(Math.max(0,lvl-1))+'- ';walk(c,lvl,true);nl();continue}
+    if(t==='tr'){nl();walk(c,lvl,true);nl();continue}
+    if(t==='td'||t==='th'){walk(c,lvl,true);out+=' · ';continue}
+    if(/^(p|div|section|article|blockquote|table|pre|header|footer|aside)$/.test(t)&&!inLi){para();walk(c,lvl,false);para();continue}
+    walk(c,lvl,inLi)}};
+  walk(d.body||d.documentElement,0,false);
+  return out.split('\n').map(l=>l.replace(/\s+$/,'').replace(/^ +(?![ ]*- )/,'').replace(/( · )+$/,'')).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+/* --- Word .docx: a zip holding word/document.xml --- */
+async function imUnzip(buf,name){
+  const dv=new DataView(buf);let e=buf.byteLength-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('zip');
+  let p=dv.getUint32(e+16,true);const n=dv.getUint16(e+10,true),td=new TextDecoder();
+  for(let i=0;i<n;i++){
+    const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    if(td.decode(new Uint8Array(buf,p+46,nl))===name){
+      const data=new Uint8Array(buf,off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),csz);
+      if(meth===0)return td.decode(data);
+      return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    }
+    p+=46+nl+xl+cl;
+  }
+  return null;
+}
+async function imDocx(file){
+  const xml=await imUnzip(await file.arrayBuffer(),'word/document.xml');if(!xml)throw new Error('docx');
+  const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',doc=new DOMParser().parseFromString(xml,'application/xml');
+  const kid=(el,n)=>[...el.childNodes].find(c=>c.localName===n);
+  const txt=el=>{let s='';for(const c of el.getElementsByTagNameNS(W,'*')){const l=c.localName;if(l==='t')s+=c.textContent;else if(l==='tab')s+=' ';else if(l==='br'||l==='cr')s+='\n'}return s.trim()};
+  const out=[];
+  const para=p=>{const pr=kid(p,'pPr'),st=pr&&kid(pr,'pStyle'),num=pr&&kid(pr,'numPr'),t=txt(p);
+    if(!t){out.push('');return}
+    const sv=st?st.getAttributeNS(W,'val')||'':'';
+    if(/^(heading|title|subtitle)/i.test(sv)){out.push('','# '+t,'');return}
+    if(num||/^list/i.test(sv)){const lv=num&&kid(num,'ilvl'),il=lv?+lv.getAttributeNS(W,'val')||0:0;out.push('  '.repeat(il)+'- '+t);return}
+    out.push(t,'')};
+  const block=el=>{for(const c of el.childNodes){
+    if(c.localName==='p')para(c);
+    else if(c.localName==='tbl'){out.push('');for(const tr of c.getElementsByTagNameNS(W,'tr'))out.push([...tr.getElementsByTagNameNS(W,'tc')].map(txt).filter(Boolean).join(' · '));out.push('')}
+    else if(c.localName==='sdt'){const sc=kid(c,'sdtContent');if(sc)block(sc)}}};
+  const body=doc.getElementsByTagNameNS(W,'body')[0];if(!body)throw new Error('docx');block(body);
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+/* --- PDF: text in reading order, paragraphs from the gaps between lines --- */
+const IM_BUL=/^(?:[-*•●○◦▪▫‣·–—]|\d{1,2}[.)])\s+/;
+const IM_SES=/^(?:#{1,6}\s*)?(?:session|sesh|game|episode|ep\.?)\s*#?\s*(\d{1,3})\b[\s:.\-–—)]*(.*)$/i;
+async function imPdfRead(file){
+  const lib=await imPdf(),pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;
+  const pages=[],n=Math.min(pdf.numPages,200);let chars=0;
+  for(let i=1;i<=n;i++){
+    imSay('Reading page '+i+' of '+n+'…');
+    const pg=await pdf.getPage(i),tc=await pg.getTextContent();const lines=[];let cur=null;
+    for(const it of tc.items){const y=it.transform[5],h=Math.abs(it.transform[3])||it.height||10;
+      if(!cur||Math.abs(y-cur.y)>h*0.5){cur={y,h,t:''};lines.push(cur)}
+      cur.t+=(cur.t&&!/\s$/.test(cur.t)&&it.str&&!/^\s/.test(it.str)&&it.transform[4]>0&&cur.lastX!=null&&it.transform[4]-cur.lastX>h*0.15?' ':'')+it.str;
+      cur.lastX=it.transform[4]+(it.width||0);if(it.hasEOL)cur=null}
+    let out='',prev=null;
+    for(const l of lines){const t=l.t.replace(/\s+/g,' ').trim();if(!t){continue}chars+=t.length;
+      const gap=prev?prev.y-l.y:0,big=prev&&(gap>Math.max(prev.h,l.h)*1.75||gap<0||l.h>prev.h*1.25||prev.h>l.h*1.25);
+      if(!prev)out+=t;else if(big||IM_SES.test(t))out+='\n\n'+t;else if(IM_BUL.test(t))out+='\n'+t;else out+=' '+t;
+      prev=l}
+    pages.push(out)}
+  if(chars<n*25){/* scanned pages: no text, so make pictures for Claude */
+    const imgs=[];for(let i=1;i<=Math.min(n,8);i++){imSay('Copying scanned page '+i+'…');const pg=await pdf.getPage(i),v=pg.getViewport({scale:1}),sc=Math.min(2,1600/Math.max(v.width,v.height)),vp=pg.getViewport({scale:sc});
+      const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+      imgs.push(await new Promise(r=>c.toBlob(r,'image/jpeg',0.85)))}
+    return{text:'',imgs,scanned:true,pages:n}}
+  return{text:pages.join('\n\n'),imgs:[],pages:n};
+}
+async function imPhoto(file){
+  const bm=await createImageBitmap(file),sc=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+  c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+}
+
+/* --- split text into notes: blank lines, bullets and headings; "Session 3" headings set the session --- */
+function imChunks(t,max){const out=[];t=t.trim();while(t.length>max){let k=t.lastIndexOf('. ',max);if(k<max*0.5)k=t.lastIndexOf(' ',max);if(k<1)k=max;out.push(t.slice(0,k+1).trim());t=t.slice(k+1).trim()}if(t)out.push(t);return out}
+function imSplit(text,defS,one){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').replace(/[\u00a0\u2007\u202f]/g,' ').replace(/\t/g,'  ').split('\n');
+  const notes=[];let s=defS,head='',c=null;const flush=()=>{if(c&&c.t.trim())notes.push({text:c.t.trim(),s:c.s});c=null};
+  if(one){let firstS=null;const keep=[];for(const l of lines){const m=IM_SES.exec(l.trim());if(m&&l.trim().length<=90){if(firstS==null)firstS=+m[1]}keep.push(l)}
+    return imChunks(keep.join('\n').replace(/\n{3,}/g,'\n\n'),3800).map(t=>({text:t,s:firstS||defS}))}
+  for(let i=0;i<lines.length;i++){
+    const raw=lines[i].replace(/\s+$/,''),t=raw.trim();if(!t){flush();continue}
+    const ind=raw.length-raw.replace(/^ +/,'').length;
+    const sm=IM_SES.exec(t);if(sm&&t.length<=90&&!IM_BUL.test(t)){flush();s=+sm[1]||s;head='';continue}
+    const hm=/^#{1,6}\s+(.+)$/.exec(t);if(hm){flush();head=hm[1].replace(/[\s:]+$/,'').slice(0,60);continue}
+    const nx=(lines.slice(i+1).find(x=>x.trim())||'').trim();
+    if(t.length<=60&&(/:$/.test(t)||(!/[.!?,;"”’)\]]$/.test(t)&&IM_BUL.test(nx)&&!IM_BUL.test(t)))){flush();head=t.replace(/[\s:]+$/,'');continue}
+    const bm=IM_BUL.exec(t);
+    if(bm){const b=t.slice(bm[0].length).trim();if(c&&c.b&&ind>c.ind){c.t+='; '+b;continue}flush();c={t:(head?head+': ':'')+b,s,b:1,ind};continue}
+    if(c&&!c.b&&!/[.!?:;"”’)\]]$/.test(c.t)&&/^[a-z(]/.test(t)){c.t+=' '+t;continue}
+    flush();c={t:(head?head+': ':'')+t,s,b:0,ind}}
+  flush();
+  return notes.flatMap(n=>imChunks(n.text,3800).map(t=>({text:t,s:n.s}))).slice(0,400);
+}
+
+/* --- the panel --- */
+function imAsText(){const a=imq('asSel');const o=a&&a.options[a.selectedIndex];return o?o.textContent.replace(/\s*\*$/,''):'you'}
+function imCount(){const n=IM.notes.length;imq('imCount').textContent=n?n+' note'+(n===1?'':'s')+', as '+imAsText()+'. Untick any you don’t want, and fix the session numbers if needed.':''}
+function imRender(){
+  const L=imq('imList'),n=IM.notes.length;
+  imq('imPrev').hidden=!n&&!IM.codex.length&&!IM.threads.length;
+  imCount();
+  L.innerHTML=IM.notes.map((x,i)=>'<div class="im-row"><input type="checkbox" checked data-imk="'+i+'" aria-label="Add note '+(i+1)+'"><label class="im-s">Session<input type="number" min="1" max="999" value="'+(+x.s||1)+'" data-ims="'+i+'" aria-label="Session for note '+(i+1)+'"></label><textarea rows="2" data-imt="'+i+'" aria-label="Note '+(i+1)+'">'+esc(x.text)+'</textarea></div>').join('');
+  const cx=imq('imCx');cx.hidden=!IM.codex.length;
+  imq('imCxList').innerHTML=IM.codex.map((x,i)=>'<label class="im-chip"><input type="checkbox" checked data-imc="'+i+'"> <b>'+esc(x.name)+'</b> <span class="muted">'+esc((TYPES[x.type]||{}).one||x.type)+(x.desc?' · '+esc(x.desc):'')+'</span></label>').join('');
+  const th=imq('imTh');th.hidden=!IM.threads.length;
+  imq('imThList').innerHTML=IM.threads.map((x,i)=>'<label class="im-chip"><input type="checkbox" checked data-imh="'+i+'"> '+esc(x.q)+'</label>').join('');
+  imq('imAdd').textContent='Add to journal';
+  imq('imAdd').disabled=!n&&!IM.codex.length&&!IM.threads.length;
+}
+function imSetText(t,src){imq('imIn').value=t;IM.src=src||'';IM.imgs=[];imq('imImgs').textContent='';imSplitNow()}
+function imSplitNow(){
+  const t=imq('imIn').value;IM.codex=[];IM.threads=[];
+  IM.notes=t.trim()?imSplit(t,cur(),imq('imOne').checked):[];
+  imRender();if(t.trim())imSay(IM.notes.length?'':'Nothing to add in that text.');
+}
+function imClaudeOk(){return !!(typeof SAMPLE!=='undefined'&&SAMPLE&&SAMPLE.json)}
+async function imImgOk(){if(!imClaudeOk())return false;try{return !!(SAMPLE.limits&&(await SAMPLE.limits()).images)}catch(e){return false}}
+async function imClaude(){
+  if(IM.busy)return;const text=imq('imIn').value.trim(),imgs=IM.imgs;
+  if(!text&&!imgs.length){imSay('Paste some notes or pick a file first.',1);return}
+  if(!imClaudeOk()){imSay('Claude isn’t available in this view.',1);return}
+  if(imgs.length&&!(await imImgOk())){imSay('Reading photos needs a one-time update of this journal in a Claude chat. Pasted text and PDF or Word files with text work without it.',1);return}
+  IM.busy=true;const b=imq('imAi');b.disabled=true;
+  const rules='You turn a tabletop RPG player’s own notes into tidy journal entries for their campaign journal.\n'+partyContext()+'\nThe session being played now is '+cur()+'.\n\n'+
+    'Rules:\n- Keep every fact, name, number and clue from the notes. Never add anything that is not in them, and never guess.\n- Write each note as 1 to 4 plain sentences in the writer’s own voice, one event, discovery or idea per note, in the order they happened.\n- If the notes name sessions (like “Session 4”), give each note that session number; otherwise use null.\n- Spell names the same way every time, matching the known names where they are clearly the same person or place.\n'+
+    '- codex: people, creatures, places, items and lore the notes mention that are NOT already known names. type is one of npc, place, item, lore. desc is one short line from the notes.\n- threads: open questions, mysteries and leads the party still has to follow up, as short questions. kind is "quest" for a task or lead, "thread" for a mystery.\n'+
+    '- Skip game-table chatter, rules talk and anything not about the story.\n\nReply with JSON only: {"notes":[{"text":"…","session":4}],"codex":[{"name":"…","type":"npc","desc":"…"}],"threads":[{"q":"…","kind":"thread"}]}';
+  const parts=imgs.length?[null]:imChunks(text,18000).slice(0,6);
+  const res={notes:[],codex:[],threads:[]};
+  try{
+    for(let i=0;i<parts.length;i++){
+      imSay(imgs.length?'Claude is reading '+imgs.length+' picture'+(imgs.length===1?'':'s')+'…':parts.length>1?'Claude is sorting part '+(i+1)+' of '+parts.length+'…':'Claude is sorting your notes…');
+      const prompt=rules+(imgs.length?'\n\nThe notes are in the attached pictures (photos or scanned pages, maybe handwritten). Read them carefully, page by page. Write [unclear] for any word you cannot read.'+(text?'\n\nMore notes typed below:\n"""\n'+text.slice(0,12000)+'\n"""':''):'\n\nNOTES:\n"""\n'+parts[i]+'\n"""');
+      const r=await SAMPLE.json(prompt,imgs.length?{cache:false,images:imgs}:{cache:false});
+      if(r&&Array.isArray(r.notes))res.notes.push(...r.notes);
+      if(r&&Array.isArray(r.codex))res.codex.push(...r.codex);
+      if(r&&Array.isArray(r.threads))res.threads.push(...r.threads);
+    }
+    const known=new Set(ALL.map(e=>e.name.toLowerCase())),seen=new Set();
+    IM.notes=res.notes.filter(x=>x&&typeof x.text==='string'&&x.text.trim()).slice(0,400).flatMap(x=>imChunks(String(x.text),3800).map(t=>({text:t,s:Number.isInteger(x.session)&&x.session>0&&x.session<1000?x.session:cur()})));
+    IM.codex=res.codex.filter(x=>x&&typeof x.name==='string'&&x.name.trim()&&TYPES[x.type]&&x.type!=='pc').map(x=>({name:x.name.trim().slice(0,60),type:x.type,desc:String(x.desc||'').trim().slice(0,300)}))
+      .filter(x=>{const k=x.name.toLowerCase();if(known.has(k)||seen.has(k)||BYID[slug(x.name)])return false;seen.add(k);return true}).slice(0,40);
+    IM.threads=res.threads.filter(x=>x&&typeof x.q==='string'&&x.q.trim()).map(x=>({q:x.q.trim().slice(0,240),kind:x.kind==='quest'?'quest':'thread'})).slice(0,30);
+    imRender();
+    imSay(IM.notes.length?'Claude made '+IM.notes.length+' note'+(IM.notes.length===1?'':'s')+(IM.codex.length?', '+IM.codex.length+' for the Codex':'')+(IM.threads.length?', '+IM.threads.length+' open thread'+(IM.threads.length===1?'':'s'):'')+'. Check them before adding.':'Claude found nothing to add.');
+  }catch(e){const c=e&&e.code;imSay(c==='not_granted'?'Claude isn’t allowed here. You can still split the notes without it.':c==='rate_limited'?'Claude is busy. Wait a minute and try again.':'Claude couldn’t sort that. Try again, or split the notes without it.',1)}
+  IM.busy=false;b.disabled=false;
+}
+async function imFile(files){
+  files=[...(files||[])];if(!files.length)return;
+  const pics=files.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|heic)$/i.test(f.name));
+  try{
+    if(pics.length){
+      imSay('Getting the pictures ready…');const out=[];for(const f of pics.slice(0,8)){try{out.push(await imPhoto(f))}catch(e){}}
+      if(!out.length){imSay('Couldn’t open those pictures. Try JPEG or PNG.',1);return}
+      IM.imgs=out;IM.notes=[];IM.codex=[];IM.threads=[];imRender();
+      imq('imImgs').textContent=out.length+' picture'+(out.length===1?'':'s')+' ready'+(pics.length>8?' (the first 8)':'')+'.';
+      const ok=await imImgOk();imSay(ok?'Press Sort with Claude to read them into notes.':imClaudeOk()?'Reading photos needs a one-time update of this journal in a Claude chat. Pasted text and PDF or Word files with text work without it.':'Photos are read by Claude, which isn’t available in this view.',!ok);
+      return}
+    const f=files[0],nm=f.name.toLowerCase();
+    if(/\.pdf$/.test(nm)||f.type==='application/pdf'){
+      imSay('Opening the PDF…');let r;try{r=await imPdfRead(f)}catch(e){imSay(e&&e.message==='load'?'Couldn’t load the PDF reader. Check your internet connection and try again.':'Couldn’t read that PDF. If it has a password, remove it and try again.',1);return}
+      if(r.scanned){imq('imIn').value='';IM.imgs=r.imgs;IM.notes=[];IM.codex=[];IM.threads=[];imRender();imq('imImgs').textContent=r.imgs.length+' scanned page'+(r.imgs.length===1?'':'s')+' ready'+(r.pages>8?' (the first 8 of '+r.pages+')':'')+'.';
+        const ok=await imImgOk();imSay('This PDF is pictures of pages with no text in it. '+(ok?'Press Sort with Claude to read them into notes.':'Claude can read it once this journal has a one-time update in a Claude chat.'),!ok);return}
+      imSetText(r.text,'pdf');imSay('Read '+r.pages+' page'+(r.pages===1?'':'s')+'.');return}
+    if(/\.docx$/.test(nm)){imSay('Opening the Word file…');let t;try{t=await imDocx(f)}catch(e){imSay('Couldn’t read that Word file. Save it as .docx and try again.',1);return}imSetText(t,'docx');imSay('');return}
+    if(/\.doc$/.test(nm)){imSay('That’s an old Word file (.doc). Open it and save it as .docx, or copy the text and paste it here.',1);return}
+    if(/\.(txt|md|markdown|text|rtf)$/.test(nm)||/^text\//.test(f.type)){let t=await f.text();if(/\.rtf$/.test(nm))t=t.replace(/\\par[d]?/g,'\n').replace(/\{\\[^{}]*\}|\\[a-z]+-?\d* ?|[{}]/g,'');if(/\.(md|markdown)$/.test(nm))t=t.replace(/\*\*|__/g,'');imSetText(t,'txt');imSay('');return}
+    if(/\.(pages|odt|gdoc)$/.test(nm)){imSay('That kind of file can’t be read here. Export it as PDF or Word (.docx), or copy the text and paste it here.',1);return}
+    imSay('That kind of file can’t be read here. Use a PDF, Word (.docx), text file or photos.',1);
+  }finally{imq('imFile').value=''}
+}
+async function imAdd(){
+  if(IM.busy)return;if(!S.canWrite){imSay('You can read this journal but not add to it.',1);return}
+  const box=imq('imBox'),pick=(a)=>[...box.querySelectorAll('['+a+']')].filter(x=>x.checked).map(x=>+x.getAttribute(a));
+  const ns=pick('data-imk').map(i=>({text:(box.querySelector('[data-imt="'+i+'"]').value||'').trim(),s:Math.max(1,Math.min(999,parseInt(box.querySelector('[data-ims="'+i+'"]').value,10)||cur()))})).filter(x=>x.text);
+  const cx=pick('data-imc').map(i=>IM.codex[i]),th=pick('data-imh').map(i=>IM.threads[i]);
+  if(!ns.length&&!cx.length&&!th.length){imSay('Tick at least one note to add.',1);return}
+  IM.busy=true;const b=imq('imAdd');b.disabled=true;const as=imq('asSel').value||null,base=Date.now()-ns.length;let done=0;
+  try{
+    for(const x of cx){await store.addEnt({id:slug(x.name),name:x.name,type:x.type,desc:x.desc,al:[],by:S.me||null,ts:Date.now()})}
+    for(const x of ns){imSay('Adding '+(++done)+' of '+ns.length+'…');await store.addNote({text:x.text,session:x.s,ts:base+done,author:S.me||null,as,via:'import'})}
+    for(const x of th){await store.putThread({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),custom:true,kind:x.kind,q:x.q,p:'',ents:[...scan(x.q).ids],s:cur(),status:'open',by:S.me||null,ts:Date.now()})}
+    if(typeof FEEDS!=='undefined')FEEDS=null;
+    toast('Added '+[ns.length?ns.length+' note'+(ns.length===1?'':'s'):'',cx.length?cx.length+' to the Codex':'',th.length?th.length+' thread'+(th.length===1?'':'s'):''].filter(Boolean).join(', '));
+    imClose(true);
+  }catch(err){imSay((err&&err.code==='quota_exceeded'?'The journal is full. ':'Couldn’t save everything. ')+'Added '+Math.max(0,done-1)+' of '+ns.length+' notes. Untick those and try again.',1)}
+  IM.busy=false;b.disabled=false;
+}
+function imClose(clear){imq('imBox').hidden=true;imq('imOpen').setAttribute('aria-expanded','false');if(clear){imq('imIn').value='';IM.notes=[];IM.codex=[];IM.threads=[];IM.imgs=[];imq('imImgs').textContent='';imRender();imSay('')}}
+function imWire(){
+  const open=imq('imOpen');if(!open)return;
+  open.addEventListener('click',async()=>{const bx=imq('imBox'),show=bx.hidden;bx.hidden=!show;open.setAttribute('aria-expanded',String(show));
+    if(show){imq('imAi').hidden=!imClaudeOk();imq('imIn').focus();imRender()}});
+  imq('imClose').addEventListener('click',()=>imClose(false));
+  imq('imIn').addEventListener('paste',e=>{const cd=e.clipboardData;if(!cd)return;const h=cd.getData('text/html');if(!h)return;
+    const t=imHtml(h);if(!t)return;e.preventDefault();const ta=imq('imIn'),a=ta.selectionStart,z=ta.selectionEnd;ta.value=ta.value.slice(0,a)+t+ta.value.slice(z);ta.selectionStart=ta.selectionEnd=a+t.length;IM.imgs=[];imq('imImgs').textContent='';imSplitNow()});
+  let tm=0;imq('imIn').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(imSplitNow,350)});
+  imq('imOne').addEventListener('change',imSplitNow);
+  imq('imFile').addEventListener('change',()=>imFile(imq('imFile').files));
+  const bx=imq('imBox');
+  bx.addEventListener('dragover',e=>{e.preventDefault();bx.classList.add('im-over')});
+  bx.addEventListener('dragleave',()=>bx.classList.remove('im-over'));
+  bx.addEventListener('drop',e=>{e.preventDefault();bx.classList.remove('im-over');if(e.dataTransfer&&e.dataTransfer.files.length)imFile(e.dataTransfer.files)});
+  bx.addEventListener('input',e=>{const i=e.target.getAttribute('data-imt');if(i!=null&&IM.notes[i])IM.notes[i].text=e.target.value;const j=e.target.getAttribute('data-ims');if(j!=null&&IM.notes[j])IM.notes[j].s=+e.target.value||IM.notes[j].s});
+  imq('imAi').addEventListener('click',imClaude);
+  imq('imAdd').addEventListener('click',imAdd);
+  imq('asSel').addEventListener('change',()=>{if(!imq('imBox').hidden)imCount()});
+}
+window.__imTest={split:imSplit,html:imHtml};
+imWire();
+}
+
 boot();
 })();
 </script>
