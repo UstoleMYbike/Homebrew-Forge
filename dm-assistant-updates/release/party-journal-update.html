@@ -5,6 +5,7 @@
 <!DOCTYPE html>
 <!DOCTYPE html>
 <!DOCTYPE html>
+<!DOCTYPE html>
 <!--
 =====================================================================
  PARTY JOURNAL (blank player file) — install or update kit
@@ -603,6 +604,12 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
         <li><b>2026.12.20</b>: How to use tour, Catch me up, Wrap up that stays open until the next session, change session number, Undo, “new since your last visit” badges and Download PDF for recaps.</li>
         <li><b>2026.12.10</b>: First release, with Send notes to the DM by code and Bring in the DM’s recap.</li>
       </ul>
+    </div>
+    <div class="panel">
+      <h3 class="sub">Know someone who’d like a journal?</h3>
+      <p class="muted">Anyone can get their own Party Journal, with or without a DM, from the Party Journal page. Send them the link:</p>
+      <p><a href="https://claude.ai/artifact/3m5WjorLDRNLh4TuyU3nWZ" target="_blank" rel="noopener">claude.ai/artifact/3m5WjorLDRNLh4TuyU3nWZ</a></p>
+      <div class="crow" style="flex-wrap:wrap;gap:8px"><button type="button" class="btn" id="shCopy">Copy the link</button><span class="muted" id="shMsg" role="status"></span></div>
     </div>
   </section>
 
@@ -2860,6 +2867,11 @@ function bkWire(){
 bkWire();
 }
 
+/* ---- share the Party Journal page ---- */
+{const b=document.getElementById('shCopy');if(b)b.addEventListener('click',async()=>{const u="https://claude.ai/artifact/3m5WjorLDRNLh4TuyU3nWZ",m=document.getElementById('shMsg');let ok=false;
+  try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
+  if(!ok){const t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove()}
+  m.textContent=ok?'Copied. Paste it in a message to them.':'Select the link above and copy it.'})}
 boot();
 })();
 </script>
