@@ -2,13 +2,15 @@
 <!DOCTYPE html>
 <!DOCTYPE html>
 <!DOCTYPE html>
+<!DOCTYPE html>
 <!--
 =====================================================================
  PARTY JOURNAL (blank player file) — install or update kit
- Journal version: 2026.12.22
+ Journal version: 2026.12.23
  Self-update needs: db user sample downloads desktop artifact
  A Party Journal for players in a DM Campaign Assistant campaign:
  write notes as you play, send them to your DM, keep the recaps.
+ Play in several campaigns? Add them all on the Campaigns tab.
 
  ALREADY HAVE A PARTY JOURNAL? (update, keeps your notes)
  If your journal's Version tab has "Update in two steps", pick this
@@ -393,6 +395,7 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
 <header class="top">
   <div class="wrap">
     <div class="brand"><h1 id="brandName">Party Journal</h1><span class="kanji" id="brandSub"></span></div>
+    <select id="pcSel" aria-label="Campaign" title="Switch campaign" hidden style="font:700 19px var(--display);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:2px 6px;max-width:260px;flex:0 1 auto;min-width:0"></select>
     <select id="charSel" aria-label="Whose journal"></select>
     <button type="button" class="sess-pill" id="sessPill" title="Session controls"><i></i><span id="sessPillText">Session 1 · in progress</span></button>
     <div class="search">
@@ -410,6 +413,7 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
       <button class="tab" role="tab" data-v="party" aria-selected="false" id="partyTab">Party<span class="n" id="partyN"></span></button>
       <button class="tab" role="tab" data-v="codex" aria-selected="false">Codex<span class="n" id="codexN"></span></button>
       <button class="tab" role="tab" data-v="threads" aria-selected="false">Threads &amp; links</button>
+      <button class="tab" role="tab" data-v="camps" aria-selected="false" id="pcTab">Campaigns</button>
       <button class="tab" role="tab" data-v="version" aria-selected="false">Version</button>
     </nav>
     <button class="btn sm" id="appBtn" type="button" hidden style="margin-left:auto;align-self:center;white-space:nowrap">Install as app</button>
@@ -506,14 +510,38 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
   </section>
 
   <!-- THREADS -->
+  <section class="view" id="v-camps" hidden>
+    <style>#v-camps .panel{margin-bottom:14px}#v-camps label{display:block;font-weight:600;margin:10px 0 4px}#v-camps input[type=text]{width:100%;max-width:520px;box-sizing:border-box;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--sheet,#fff);font:inherit}.pc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.pc-row:first-child{border-top:0}.pc-row b{font-size:17px}.pc-now{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--rift);color:#fff}#pcParty{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}</style>
+    <h2 class="vt">Campaigns</h2>
+    <p class="kick">Play in more than one campaign? Keep them all in this one journal</p>
+    <div class="panel">
+      <h3 class="sub">Your campaigns</h3>
+      <div id="pcList"></div>
+      <p class="muted" style="margin-top:8px">Each campaign has its own notes, party, recaps, threads and link to its DM. Opening another one reloads the journal. Anyone you’ve shared this journal with sees every campaign in it.</p>
+    </div>
+    <div class="panel">
+      <h3 class="sub" id="pcFT">Add a campaign</h3>
+      <p class="muted">Got the Party Journal file that campaign’s DM sent you? Pick it, and the campaign’s name, party and link to the DM come from it. No file? Type the name, then paste that DM’s journal link code under <b>Send notes to the DM</b> once it’s open.</p>
+      <p id="pcFileRow"><input type="file" id="pcFile" accept=".html,text/html" aria-label="Pick a Party Journal file"> <span class="muted" id="pcFileMsg" role="status"></span></p>
+      <label for="pcName">Campaign name</label>
+      <input type="text" id="pcName" maxlength="80" placeholder="e.g. Curse of the Sunken Bell">
+      <label for="pcChars">Your character or characters</label>
+      <input type="text" id="pcChars" maxlength="300" placeholder="e.g. Kai (Rogue), Mira">
+      <div id="pcParty"></div>
+      <p class="muted">Separate several with commas, and put a class in brackets if you like. Leave it empty to write as yourself. <b>Writing as</b> switches between them.</p>
+      <div class="crow" style="flex-wrap:wrap;gap:8px"><button type="button" class="btn primary" id="pcSave">Add campaign</button><button type="button" class="btn" id="pcCancel" hidden>Cancel</button><button type="button" class="btn" id="pcDel" hidden>Remove from the list</button></div>
+      <p class="muted" id="pcMsg" role="status"></p>
+    </div>
+  </section>
+
   <section class="view" id="v-version" hidden>
     <style>#v-version .panel{margin-bottom:14px}#v-version a.btn{text-decoration:none;display:inline-flex;align-items:center}#v-version a.btn:not(.primary){color:var(--ink)}</style>
     <h2 class="vt">Version</h2>
     <p class="kick">Which version of the Party Journal this is, and how to get a newer one</p>
     <div class="panel">
       <h3 class="sub">You have</h3>
-      <p><b style="font:800 20px var(--display);color:var(--rift)">Journal version 2026.12.22</b></p>
-      <p class="muted">Released December 22, 2026. Version numbers are release dates, so a bigger number is newer.</p>
+      <p><b style="font:800 20px var(--display);color:var(--rift)">Journal version 2026.12.23</b></p>
+      <p class="muted">Released December 23, 2026. Version numbers are release dates, so a bigger number is newer.</p>
     </div>
     <div class="panel">
       <h3 class="sub">Is there a newer one?</h3>
@@ -540,6 +568,7 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
     <div class="panel">
       <h3 class="sub">What changed</h3>
       <ul style="margin:0;padding-left:1.2em;max-width:70ch">
+        <li><b>2026.12.23</b>: Campaigns tab: keep several campaigns in this one journal, each with its own characters, notes and DM, and switch at the top.</li>
         <li><b>2026.12.22</b>: Update in two steps from this tab, no Claude chat needed. Install as app from the Claude desktop app. A different app icon for each campaign: your DM’s, the campaign’s initials, an emblem or your own picture. This Version tab. Newer journal files can update your journal without losing notes, from the updates page or from your DM.</li>
         <li><b>2026.12.20</b>: How to use tour, Catch me up, Wrap up that stays open until the next session, change session number, Undo, “new since your last visit” badges and Download PDF for recaps.</li>
         <li><b>2026.12.10</b>: First release, with Send notes to the DM by code and Bring in the DM’s recap.</li>
@@ -597,6 +626,12 @@ const TORDER=['pc','npc','place','item','lore'];
    Everything players add while using the journal (notes, codex entries,
    threads, loot, recaps) is saved separately and never needs editing here.
    ===================================================================== */
+/* several campaigns in one journal: the one open now, read before anything else (not inside the DM's hub) */
+const PJC=(()=>{try{if(window.__mj)return null;
+  const L=JSON.parse(localStorage.getItem('pj-camps')||'null'),cur=localStorage.getItem('pj-cur')||'';
+  const ok=L&&Array.isArray(L.camps);
+  if(ok&&cur){const c=L.camps.find(x=>x&&x.key===cur);if(c){window.__lsns='c:'+c.key+':';return{key:c.key,name:c.name,chars:c.chars||[],pre:c.pre||null,alt:true}}}
+  const m=(ok&&L.main)||{};return{key:'',name:m.name||'',chars:m.chars||[],alt:false}}catch(e){return{key:'',name:'',chars:[],alt:false}}})();
 const CONFIG={
   campaign:'My Campaign',       // campaign name: header + browser tab
   subtitle:'',                  // small accent text beside the title, e.g. 'Season 1'
@@ -823,15 +858,15 @@ function applyChar(){
   document.body.classList.toggle('char',!!p);
 }
 const LS='pj-party-journal-v1';
-const CACHE_KEY='pj-cache-v1';let cacheT=null;
+const CACHE_KEY=(window.__lsns||'')+'pj-cache-v1';let cacheT=null;
 function sharedBlob(){return {notes:S.notes,ents:S.ents,recaps:S.recaps,meta:S.meta,ignored:S.ignored,threads:S.threads,loot:S.loot,purse:S.purse,pcs:S.pcs,sums:S.sums}}
 function cacheShared(){
   if(S.mode!=='db')return;
   clearTimeout(cacheT);
   cacheT=setTimeout(()=>{try{localStorage.setItem(CACHE_KEY,JSON.stringify(sharedBlob()))}catch(e){}},1200);
 }
-function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function lsGet(k,d){k=(window.__lsns||'')+k;try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){k=(window.__lsns||'')+k;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function saveLocal(){if(S.mode==='local')lsSet(LS,sharedBlob())}
 function cur(){return S.meta.session||CONFIG.startSession}
 
@@ -1579,16 +1614,21 @@ async function aiConnect(btn){
 let RELAY=null,RELAYSIG='';
 let PKADDED=false;
 async function pkAutoParty(){
-  if(PKADDED||!PRELINK||!S.canWrite)return;PKADDED=true;
-  for(const c of PRELINK.chars||[]){
+  const list=((PRELINK&&PRELINK.chars)||[]).concat((PJX&&PJX.chars)||[]);
+  if(PKADDED||!list.length||!S.canWrite)return;PKADDED=true;
+  for(const c of list){
     const id=String(c.id||'').toLowerCase().replace(/[^a-z]/g,'');
     if(!id||PCS.some(p=>p.id===id||rlNorm(p.name)===rlNorm(c.name)))continue;
     try{await store.putPC({id,name:String(c.name).slice(0,60),cls:String(c.cls||'').slice(0,60),player:'',al:[],own:'',status:'alive',away:false,by:S.me||null,ts:Date.now()})}catch(e){}
   }
 }
 /* player file: the DM's hub filled this in, so the journal starts connected */
-const PRELINK=/*__HUB_PRELINK__*/null;
+const PJ_MAIN_PRE=/*__HUB_PRELINK__*/null;
+const PRELINK=PJC&&PJC.alt?PJC.pre:PJ_MAIN_PRE;
 if(PRELINK&&PRELINK.campaign&&typeof CONFIG!=='undefined')CONFIG.campaign=PRELINK.campaign;
+/* the name the player (or the DM, in My Journals) gave this campaign */
+const PJX=window.__mj||PJC;
+if(PJX&&PJX.name&&typeof CONFIG!=='undefined')CONFIG.campaign=String(PJX.name).slice(0,80);
 const RLY={char:null,sess:null,rsess:null,rchar:null,hi:'',nx:'',qq:'',loose:false,recap:false,out:'',outs:null,msg:'',rc:'',rcN:'',rcOpen:false};
 function rlB64e(s){const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i++)x+=String.fromCharCode(b[i]);return btoa(x)}
 function rlB64d(s){const x=atob(s);const b=new Uint8Array(x.length);for(let i=0;i<x.length;i++)b[i]=x.charCodeAt(i);return new TextDecoder().decode(b)}
@@ -1642,7 +1682,7 @@ function rlDefaults(){
 }
 function rlNotes(){return RLY.sess==='all'?[]:rlNotesFor(RLY.sess)}
 function renderRelay(force){
-  if(!PRELINK&&RELAY&&RELAY.campaign&&CONFIG.campaign!==String(RELAY.campaign).slice(0,80)){CONFIG.campaign=String(RELAY.campaign).slice(0,80);try{applyChar()}catch(e){}}
+  if(!PRELINK&&!(PJX&&PJX.name)&&RELAY&&RELAY.campaign&&CONFIG.campaign!==String(RELAY.campaign).slice(0,80)){CONFIG.campaign=String(RELAY.campaign).slice(0,80);try{applyChar()}catch(e){}}
   try{pjIcApply()}catch(e){}
 
   const box=$('relayPanel');if(!box)return;
@@ -2102,16 +2142,17 @@ async function boot(){
   const cached=lsGet(CACHE_KEY,null);
   if(cached&&cached.notes){S.notes=cached.notes;S.ents=cached.ents||[];S.recaps=cached.recaps||{};S.meta=cached.meta||{session:CONFIG.startSession};S.ignored=cached.ignored||[];S.threads=cached.threads||{};S.loot=cached.loot||[];S.purse=cached.purse||{};S.pcs=cached.pcs||{}}
   syncPCS();renderNow();
-  const C=window.claude;
+  const C=window.__hubc||window.claude;
   if(!C||!C.use){startLocal('Saved in this browser only');return}
-  const [db,user,sample]=await Promise.all([C.use('db').catch(()=>null),C.use('user').catch(()=>null),C.use('sample').catch(()=>null)]);
+  const [db0,user,sample]=await Promise.all([C.use('db').catch(()=>null),C.use('user').catch(()=>null),C.use('sample').catch(()=>null)]);
+  ROOTDB=db0;const db=db0&&PJC&&PJC.alt?pcNs(db0,'c/'+PJC.key+'/'):db0;
   USER=user;SAMPLE=sample;C.use('downloads').then(d=>{DL=d}).catch(()=>{});
   if(user){try{S.me=await user.id()}catch(e){}try{const c=await user.can('data.write');if(c===false)S.canWrite=false}catch(e){}}
   if(!S.canWrite){$('writeNote').hidden=false;$('writeNote').textContent='You can read the party journal, but adding notes needs “can interact” access from whoever shared it.';$('postBtn').disabled=true}
   if(!db){try{localStorage.removeItem(CACHE_KEY)}catch(e){}startLocal('Saved in this browser only');return}
-  DB=db;S.mode='db';$('modeTag').textContent=cached?'Syncing…':'Shared with the party';
+  DB=db;S.mode='db';$('modeTag').textContent=cached?'Syncing…':(window.__mj?'Only you can see this':'Shared with the party');
   const fail=()=>{$('modeTag').textContent='Offline — reconnecting'};
-  const synced=()=>{$('modeTag').textContent='Shared with the party';cacheShared()};
+  const synced=()=>{$('modeTag').textContent=(window.__mj?'Only you can see this':'Shared with the party');cacheShared()};
   db.collection('notes').orderBy('ts','asc').limit(1000).onSnapshot(s=>{S.notes=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderAll();synced()},fail);
   db.collection('entities').onSnapshot(s=>{S.ents=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));buildIndex();renderAll();synced()},fail);
   db.collection('recaps').onSnapshot(s=>{const r={};s.docs.forEach(d=>{const x=d.data();if(x&&x.n)r[x.n]=x});S.recaps=r;renderAll();synced()},fail);
@@ -2123,6 +2164,7 @@ async function boot(){
   db.doc('meta/purse').onSnapshot(s=>{S.purse=s.exists?(s.data()||{}):{};renderAll();synced()},fail);
   db.collection('summaries').onSnapshot(s=>{const c={};s.docs.forEach(d=>{c[d.id]=d.data()});S.sums=c},fail);
   db.doc('meta/relay').onSnapshot(s=>{const r=s.exists?s.data():null;if(!r&&PRELINK&&S.canWrite&&!setRelay.pre){setRelay.pre=1;setRelay(PRELINK).catch(()=>{})}const sig=JSON.stringify(r);if(sig!==RELAYSIG){RELAYSIG=sig;RELAY=r;renderRelay(true)}},fail);
+  pcWatch();
   db.doc('meta/appicon').onSnapshot(s=>{PJIC=s.exists?s.data():null;pjIcApply()},()=>{});
 }
 /* ---------- campaign app icon: campaign initials, an emblem and color, or an uploaded image ---------- */
@@ -2283,12 +2325,103 @@ function selfUpdater(o){
   });
 }
 
-selfUpdater({ids:{drop:'suDrop',file:'suFile',res:'suRes',go:'suGo',yes:'suYes',no:'suNo'},resClass:'muted',cur:'2026.12.22',needs:"db user sample downloads desktop artifact",keeps:'notes, party, recaps and link to the DM',
+selfUpdater({ids:{drop:'suDrop',file:'suFile',res:'suRes',go:'suGo',yes:'suYes',no:'suNo'},resClass:'muted',cur:'2026.12.23',needs:"db user sample downloads desktop artifact",keeps:'notes, party, recaps and link to the DM',
   sayText:'Update my Party Journal artifact with this file.',
   verRe:/Journal version:?\s*(\d{4}\.\d{2}\.\d{2})/i,
   isMine:h=>/PARTY JOURNAL \((?:blank )?player file\)/.test(h.slice(0,600)),
   wrongKind:h=>/DM CAMPAIGN ASSISTANT/.test(h.slice(0,600))?'That’s the DM’s app, not a Party Journal. Pick party-journal-update.html.':'That isn’t a Party Journal file.',
-  prep:t=>{const mk='/*__HUB_'+'PRELINK__*/null';if(PRELINK&&t.includes(mk))t=t.replace(mk,()=>JSON.stringify(PRELINK).replace(/</g,'\\u003c'));return t}});
+  prep:t=>{const mk='/*__HUB_'+'PRELINK__*/null';if(PJ_MAIN_PRE&&t.includes(mk))t=t.replace(mk,()=>JSON.stringify(PJ_MAIN_PRE).replace(/</g,'\\u003c'));return t}});
+
+/* ---------- Campaigns: several campaigns in one journal ---------- */
+let ROOTDB=null,CMPEDIT=null,PCFILE=null;
+function pcNs(db,pre){const m=p=>pre+String(p).replace(/^\/+/,'');return{doc:p=>db.doc(m(p)),collection:p=>db.collection(m(p))}}
+function pcGet(){try{const L=JSON.parse(localStorage.getItem('pj-camps')||'null');if(L&&Array.isArray(L.camps))return L}catch(e){}return{main:{},camps:[]}}
+function pcClean(L){return{main:{name:String((L.main||{}).name||'').slice(0,80),chars:(L.main||{}).chars||[]},
+  camps:(L.camps||[]).filter(c=>c&&/^[a-z0-9-]{1,48}$/.test(c.key)&&c.name).slice(0,30),updated:Date.now()}}
+async function pcPut(L){L=pcClean(L);localStorage.setItem('pj-camps',JSON.stringify(L));if(ROOTDB)await ROOTDB.doc('meta/campaigns').set(JSON.parse(JSON.stringify(L)));pcRender();return L}
+function pcWatch(){if(!ROOTDB||pcWatch.on)return;pcWatch.on=1;
+  ROOTDB.doc('meta/campaigns').onSnapshot(s=>{if(s.exists){const d=s.data();if(d&&Array.isArray(d.camps)){localStorage.setItem('pj-camps',JSON.stringify(d));pcRender()}}
+    else if(!(s.metadata&&s.metadata.fromCache)){const L=pcGet();if(L.camps.length)ROOTDB.doc('meta/campaigns').set(JSON.parse(JSON.stringify(pcClean(L)))).catch(()=>{})}},()=>{})}
+function pcChars(text){return String(text||'').split(/[,\n;]+/).map(x=>x.trim()).filter(Boolean).slice(0,12).map((x,i)=>{
+  const m=/^(.*?)\s*\((.*)\)\s*$/.exec(x),name=(m?m[1]:x).trim().slice(0,60),cls=(m?m[2]:'').trim().slice(0,60);
+  return{id:(name.toLowerCase().replace(/[^a-z]/g,'')||('pc'+(i+1))).slice(0,24),name,cls}}).filter(c=>c.name)}
+const pcCharsText=cs=>(cs||[]).map(c=>c.name+(c.cls?' ('+c.cls+')':'')).join(', ');
+function pcMainName(L){return (L.main&&L.main.name)||(!PJC||!PJC.alt?CONFIG.campaign:'')||'My first campaign'}
+function pcAll(){const L=pcGet();return[{key:'',name:pcMainName(L),chars:(L.main&&L.main.chars)||[],main:true}].concat(L.camps)}
+function pcOpen(key){try{localStorage.setItem('pj-cur',key||'');lsSetRaw((key?'c:'+key+':':'')+'pj-view','journal')}catch(e){}location.reload()}
+function lsSetRaw(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function pcRender(){
+  if(window.__mj)return;const all=pcAll(),cur=PJC?PJC.key:'';
+  const sel=$('pcSel');sel.hidden=all.length<2;const bn=$('brandName');if(bn)bn.hidden=!sel.hidden;
+  sel.innerHTML=all.map(c=>'<option value="'+esc(c.key)+'"'+(c.key===cur?' selected':'')+'>'+esc(c.name)+'</option>').join('');
+  const box=$('pcList');if(!box)return;
+  box.innerHTML=all.map(c=>'<div class="pc-row"><b>'+esc(c.name)+'</b>'+(c.key===cur?'<span class="pc-now">open now</span>':'')+
+    '<span class="muted grow">'+((c.chars||[]).length?'as '+esc(c.chars.map(x=>x.name).join(', ')):'')+'</span>'+
+    (c.key===cur?'':'<button type="button" class="btn primary" data-pcopen="'+esc(c.key)+'">Open</button>')+
+    '<button type="button" class="btn" data-pcedit="'+esc(c.key)+'"'+(S.canWrite?'':' disabled')+'>Edit</button></div>').join('');
+}
+function pcForm(c){
+  CMPEDIT=c;PCFILE=null;$('pcFT').textContent=c?'Edit '+c.name:'Add a campaign';
+  $('pcName').value=c?c.name:'';$('pcChars').value=c?pcCharsText(c.chars):'';$('pcFile').value='';$('pcFileMsg').textContent='';$('pcParty').innerHTML='';$('pcMsg').textContent='';
+  $('pcFileRow').hidden=!!(c&&c.main);$('pcSave').textContent=c?'Save changes':'Add campaign';$('pcCancel').hidden=!c;
+  const d=$('pcDel');d.hidden=!c||!!c.main;d.textContent='Remove from the list';delete d.dataset.armed;
+  if(c)$('pcName').focus();
+}
+function pcPreOf(t){const m=/const (?:PJ_MAIN_PRE|PRELINK)=(\{[\s\S]*?\});\n/.exec(t);if(!m)return null;
+  try{const p=JSON.parse(m[1]);if(!p||!p.cid||!p.proof)return null;
+    return{v:1,cid:String(p.cid).slice(0,80),campaign:String(p.campaign||'').slice(0,80),proof:String(p.proof).slice(0,80),
+      chars:(Array.isArray(p.chars)?p.chars:[]).slice(0,40).filter(x=>x&&x.id&&x.name).map(x=>({id:String(x.id).slice(0,40),name:String(x.name).slice(0,60),cls:String(x.cls||'').slice(0,60)}))}}catch(e){return null}}
+function pcWire(){
+  if(window.__mj){const t=$('pcTab');if(t)t.remove();const v=$('v-camps');if(v)v.remove();return}
+  $('pcSel').addEventListener('change',e=>pcOpen(e.target.value));
+  $('v-camps').addEventListener('click',async e=>{
+    const o=e.target.closest('[data-pcopen]');if(o){pcOpen(o.dataset.pcopen);return}
+    const ed=e.target.closest('[data-pcedit]');if(ed){pcForm(pcAll().find(c=>c.key===ed.dataset.pcedit)||null);return}
+  });
+  $('pcCancel').addEventListener('click',()=>pcForm(null));
+  $('pcFile').addEventListener('change',async()=>{
+    const f=$('pcFile').files&&$('pcFile').files[0];PCFILE=null;$('pcParty').innerHTML='';if(!f)return;let t='';
+    try{t=await f.text()}catch(e){$('pcFileMsg').textContent='Couldn’t read that file.';return}
+    if(!/PARTY JOURNAL \(player file\)/.test(t.slice(0,800))){$('pcFileMsg').textContent=/DM CAMPAIGN ASSISTANT/.test(t.slice(0,800))?'That’s the DM’s app, not a Party Journal file.':'That isn’t a Party Journal file from a DM.';return}
+    const p=pcPreOf(t);if(!p){$('pcFileMsg').textContent='That file isn’t connected to a campaign. Add the campaign, then paste the journal link code.';return}
+    PCFILE=p;$('pcFileMsg').textContent='Found '+(p.campaign||'a campaign')+'. It will be connected to that DM.';
+    if(!$('pcName').value.trim()&&p.campaign)$('pcName').value=p.campaign;
+    if(p.chars.length){const lab=document.createElement('span');lab.className='muted';lab.textContent='Their party (tap yours):';$('pcParty').appendChild(lab);
+      p.chars.forEach(ch=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=ch.name+(ch.cls?' ('+ch.cls+')':'');
+        b.onclick=()=>{if(!pcChars($('pcChars').value).some(x=>x.name.toLowerCase()===ch.name.toLowerCase())){const v=$('pcChars').value.trim();$('pcChars').value=(v?v+', ':'')+ch.name+(ch.cls?' ('+ch.cls+')':'')}};$('pcParty').appendChild(b)})}
+  });
+  $('pcSave').addEventListener('click',async()=>{
+    const name=$('pcName').value.trim().slice(0,80),chars=pcChars($('pcChars').value),msg=$('pcMsg');
+    if(!S.canWrite){msg.textContent='You can only read this journal.';return}
+    if(!name){msg.textContent='Give the campaign a name.';$('pcName').focus();return}
+    const L=pcGet(),c=CMPEDIT,dup=pcAll().find(x=>x.name.toLowerCase()===name.toLowerCase()&&(!c||x.key!==c.key));
+    if(dup){msg.textContent='You already have a campaign called '+dup.name+'.';return}
+    $('pcSave').disabled=true;msg.textContent='Saving…';
+    try{
+      if(c&&c.main){L.main={name,chars};await pcPut(L);if(!PJC||!PJC.alt){pcOpen('');return}}
+      else if(c){const x=L.camps.find(y=>y.key===c.key);if(x){x.name=name;x.chars=chars;if(PCFILE)x.pre=PCFILE}await pcPut(L);if(PJC&&PJC.key===c.key){pcOpen(c.key);return}}
+      else{let base=String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'').slice(0,40)||'campaign',key=base,i=2;
+        while(L.camps.some(y=>y.key===key))key=base+'-'+(i++);
+        if(!(L.main&&L.main.name)&&(!PJC||!PJC.alt))L.main=Object.assign({},L.main,{name:CONFIG.campaign});
+        L.camps.push({key,name,chars,pre:PCFILE||null,at:Date.now()});await pcPut(L);
+        if(chars[0])lsSetRaw('c:'+key+':pj-as',chars[0].id);toast('Added '+name+'. Opening it…');setTimeout(()=>pcOpen(key),600);return}
+      msg.textContent='Saved.';pcForm(null);
+    }catch(e){msg.textContent='Couldn’t save. Try again.'}
+    $('pcSave').disabled=false;
+  });
+  $('pcDel').addEventListener('click',async()=>{
+    const b=$('pcDel'),c=CMPEDIT;if(!c||c.main)return;
+    if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Remove '+c.name+'? Tap again';setTimeout(()=>{delete b.dataset.armed;b.textContent='Remove from the list'},5000);return}
+    const L=pcGet();L.camps=L.camps.filter(x=>x.key!==c.key);
+    try{await pcPut(L);toast('Removed '+c.name+'. Its notes stay saved: add it again with the same name to bring them back.');if(PJC&&PJC.key===c.key){pcOpen('');return}pcForm(null)}catch(e){$('pcMsg').textContent='Couldn’t save. Try again.'}
+  });
+  pcRender();
+}
+pcWire();
+if(window.__mj){/* inside the DM's hub: updates and the app icon come with the hub */
+  const u=document.getElementById('suDrop');if(u&&u.closest('.panel'))u.closest('.panel').innerHTML='<h3 class="sub">Updates</h3><p class="muted">This journal is part of your DM Campaign Assistant (My Journals). It updates when the assistant does.</p>';
+  const ic=document.getElementById('pjIcon');if(ic&&ic.closest('.panel'))ic.closest('.panel').hidden=true;
+}
 if(VIEW&&!document.getElementById('v-'+VIEW))VIEW='journal';
 boot();
 })();
