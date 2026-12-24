@@ -6,10 +6,12 @@
 <!DOCTYPE html>
 <!DOCTYPE html>
 <!DOCTYPE html>
+<!DOCTYPE html>
+<!DOCTYPE html>
 <!--
 =====================================================================
  PARTY JOURNAL (blank player file) — install or update kit
- Journal version: 2026.12.23
+ Journal version: 2026.12.24
  Self-update needs: db user sample downloads desktop artifact
  A Party Journal for players in a DM Campaign Assistant campaign:
  write notes as you play, send them to your DM, keep the recaps.
@@ -316,7 +318,7 @@ body.char #wrapBtn{display:none}
 .dnote{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
 .dnote small{display:block;font:11px var(--mono);color:var(--ink2)}
 
-.toast{display:flex;gap:12px;align-items:center}
+.toast{display:flex;gap:12px;align-items:center}.toast[hidden]{display:none!important}
 .toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:6px;padding:2px 10px;font:600 12px var(--mono)}
 button.sess-pill{background:none;cursor:pointer}
 button.sess-pill:hover{background:var(--rift-soft,rgba(179,55,47,.08))}
@@ -571,8 +573,8 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
     <p class="kick">Which version of the Party Journal this is, and how to get a newer one</p>
     <div class="panel">
       <h3 class="sub">You have</h3>
-      <p><b style="font:800 20px var(--display);color:var(--rift)">Journal version 2026.12.23</b></p>
-      <p class="muted">Released December 23, 2026. Version numbers are release dates, so a bigger number is newer.</p>
+      <p><b style="font:800 20px var(--display);color:var(--rift)">Journal version 2026.12.24</b></p>
+      <p class="muted">Released December 24, 2026. Version numbers are release dates, so a bigger number is newer.</p>
     </div>
     <div class="panel">
       <h3 class="sub">Is there a newer one?</h3>
@@ -599,6 +601,7 @@ details.more summary{cursor:pointer;font:500 12px var(--mono);color:var(--ink2);
     <div class="panel">
       <h3 class="sub">What changed</h3>
       <ul style="margin:0;padding-left:1.2em;max-width:70ch">
+        <li><b>2026.12.24</b>: Notifications at the bottom go away after a few seconds, or when you tap anywhere else.</li>
         <li><b>2026.12.23</b>: <b>Backup</b> tab: save the whole journal to one file, and bring it into another journal, a new campaign or a DM’s My Journals. <b>Bring in notes</b> under the note box: paste from Google Docs or Word, or pick a PDF, Word file or photos, and they become separate notes you check first. <b>Sort with Claude</b> tidies them and reads handwriting. Campaigns tab: keep several campaigns in this one journal, each with its own characters, notes and DM, and switch at the top.</li>
         <li><b>2026.12.22</b>: Update in two steps from this tab, no Claude chat needed. Install as app from the Claude desktop app. A different app icon for each campaign: your DM’s, the campaign’s initials, an emblem or your own picture. This Version tab. Newer journal files can update your journal without losing notes, from the updates page or from your DM.</li>
         <li><b>2026.12.20</b>: How to use tour, Catch me up, Wrap up that stays open until the next session, change session number, Undo, “new since your last visit” badges and Download PDF for recaps.</li>
@@ -2386,7 +2389,7 @@ function selfUpdater(o){
   });
 }
 
-selfUpdater({ids:{drop:'suDrop',file:'suFile',res:'suRes',go:'suGo',yes:'suYes',no:'suNo'},resClass:'muted',cur:'2026.12.23',needs:"db user sample downloads desktop artifact",keeps:'notes, party, recaps and link to the DM',
+selfUpdater({ids:{drop:'suDrop',file:'suFile',res:'suRes',go:'suGo',yes:'suYes',no:'suNo'},resClass:'muted',cur:'2026.12.24',needs:"db user sample downloads desktop artifact",keeps:'notes, party, recaps and link to the DM',
   sayText:'Update my Party Journal artifact with this file.',
   verRe:/Journal version:?\s*(\d{4}\.\d{2}\.\d{2})/i,
   isMine:h=>/PARTY JOURNAL \((?:blank )?player file\)/.test(h.slice(0,600)),
@@ -2789,7 +2792,7 @@ function bkBuild(){
   let chars=(KIT&&typeof PJX!=='undefined'&&PJX&&Array.isArray(PJX.chars))?PJX.chars:[];
   const mine=lsGet('pj-as',null)||lsGet('pj-mychar',null)||null;
   if(!chars.length&&mine){const p=PCS.find(x=>x.id===mine);if(p)chars=[{id:p.id,name:p.name,cls:p.cls||''}]}
-  return bkPlain({kind:BK_KIND,v:1,journal:'2026.12.23',campaign:CONFIG.campaign,saved:Date.now(),chars,mine:typeof mine==='string'?mine:null,
+  return bkPlain({kind:BK_KIND,v:1,journal:'2026.12.24',campaign:CONFIG.campaign,saved:Date.now(),chars,mine:typeof mine==='string'?mine:null,
     pre:(KIT&&typeof PRELINK!=='undefined'&&PRELINK)||null,
     data:Object.assign({},sharedBlob(),{relay:RELAY||null,appicon:(KIT&&typeof PJIC!=='undefined'&&PJIC)||null})});
 }
@@ -2872,6 +2875,10 @@ bkWire();
   try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
   if(!ok){const t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove()}
   m.textContent=ok?'Copied. Paste it in a message to them.':'Select the link above and copy it.'})}
+/* ---- notifications go away on their own, or on the next tap or click elsewhere ---- */
+{const hideT=e=>{const t=document.getElementById('toast');if(!t||t.hidden||(e&&e.target&&t.contains(e.target)))return;t.hidden=true;clearTimeout(toast.h)};
+ document.addEventListener('pointerdown',hideT,true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' ')hideT(e)},true);}
 boot();
 })();
 </script>
